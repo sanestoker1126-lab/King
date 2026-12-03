@@ -324,6 +324,7 @@
  },
  "balance": {
   "_doc": "EQUILIBRIO (engine/pg_sim.js: charPow/charBal/moveCap). chars = 'poder' m de cada personaje: pega ×√m y recibe ÷√m (en un intercambio la proporción es m_A/m_B; así los números por golpe quedan normales). Compensa kits con poco alcance o pocos movimientos. superMax/hiddenMax = tope de daño TOTAL de un súper / súper oculto. Calibrado con tools/qa_20261106/calibrar_balance.cjs (torneos CPU contra CPU, nivel 3): es una aproximación con la IA, no con humanos. DISEÑO: TODO: VERIFICAR jugando.",
+  "_docGarravas2026_12_03": "Don Garravas (arte final, tools/build_garravas_final.py) ganaba 67 % con 0.893; bajado a 0.82 -> 56 % (antes del arte nuevo: 64 %). balance_roster.cjs nivel 3.",
   "enabled": true,
   "superMax": 60,
   "hiddenMax": 72,
@@ -338,7 +339,7 @@
    "don_garras": 1.77,
    "el_aedillo": 2.197,
    "el_paisa_sistem": 1.175,
-   "garravas": 0.893,
+   "garravas": 0.82,
    "gasu_harlequin": 0.654,
    "gordo": 0.697,
    "luchador_v2": 0.74,

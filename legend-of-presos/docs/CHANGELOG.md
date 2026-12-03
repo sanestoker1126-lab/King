@@ -2,6 +2,19 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-03 — Don Garravas: versión final del jefe
+
+Pedido del usuario: "agrega la versión final de Don Garravas" (ZIP `villano_sprites_uniforme.zip`, 2026-12-02). Confirmado por el usuario: reemplaza el arte del **jefe final** (`garravas`) y su nombre visible pasa a ser **"Don Garravas"**. El id no cambia.
+
+- Nuevo `tools/build_garravas_final.py` (`--check`): la hoja de la entrega (70 cuadros 266x156) es el atlas tal cual; arma los clips y mide las cajas de golpe del sprite. Golpes, daños, tiempos y comandos = los de antes. Fuente archivada con SHA-256 en `sources/entregas_2026-12-02/`; el Garravas anterior completo en `sources/garravas_anterior_2026-12-03/`.
+- La hoja no trae nombres de animación: **los cuadros de cada clip se eligieron a ojo** (TODO: VERIFICAR jugando). Sin cuadros de carrera (corre con la caminata rápida) ni de mareo (respaldo del motor). Los cuadros 24-28 miran a la izquierda y no se usan.
+- La patada normal pasa de baja a media (la patada dibujada es a media altura).
+- Tamaño en pantalla igual que antes (idle de 147 px lógicos).
+- Equilibrio: con el arte nuevo ganaba 67 % (el más fuerte); poder 0.893 → 0.82 = 56 % (antes del cambio: 64 %). Los mods de jefe del Arcade (×1.8 vida, ×1.3 daño) no cambian.
+- Textos del Arcade: "enfrenta a Don Garravas", "¡Don Garravas ha caído!", "Don Garravas cayó.".
+- Se quitaron sus hojas viejas que ya no usaba ningún clip (melee, result, combo); `data/offline_assets.json` y las fichas del selector regenerados.
+- Comprobado: todos los `--check` al día; combo_audit 541/546 (igual que antes; Garravas 17/17); arcade_bosses TODO OK; bosses_check solo difiere en las peleas donde sale Garravas (esperado) y todo lo demás idéntico; determinismo de Garravas consigo mismo 3/3; pelea en el navegador con consola limpia y 87 texturas válidas.
+
 ## 2026-11-19 — Nombres corregidos
 
 Pedido del usuario: corregir los nombres. Solo cambia el nombre que se ve; los ids internos (carpetas, partidas guardadas, campañas) quedan igual.

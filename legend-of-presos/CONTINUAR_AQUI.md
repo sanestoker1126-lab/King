@@ -53,6 +53,8 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
 
 13. **Nombres (2026-11-19).** luchador_v2 = Omar Harfuch · gordo = El Fanta · personaje_complementario = El Gordo Tacos · tatuado = Toker · cartel = El Brayan. Solo cambia `name`/`displayName`; los ids no. Alias de URL en `data/roster.json › aliases`.
 
+14. **Don Garravas, versión final (2026-12-03).** Jefe final `garravas` con el arte final del usuario: `python3 -I tools/build_garravas_final.py` (`--check`). Clips elegidos a ojo (revisar jugando). Arte anterior en `sources/garravas_anterior_2026-12-03/`.
+
 ## Cómo probar (herramientas de este repo)
 ```bash
 cd legend-of-presos
@@ -77,6 +79,7 @@ node tools/qa_20261106/dificultad.cjs . 60             # qué tan difícil es ca
 node tools/qa_20261106/vestia_carga.cjs .              # Modo Vestía con carga
 python3 -I tools/sofi_vestia_carga.py --check
 python3 -I tools/build_fichas.py --check                # hoja de fichas y fondo del selector al día
+python3 -I tools/build_garravas_final.py --check        # Don Garravas (jefe final) al día
 node tools/qa_20261106/selector_perf.cjs http://127.0.0.1:8000   # MB al abrir la selección y fluidez del carrusel
 node tools/qa_20261106/ai_stats.cjs . 3 24                                     # qué hace la CPU (especiales, combos, súpers)
 node tools/qa_20261106/bosses_check.cjs <copia_anterior> .   # determinismo + mods por integrante

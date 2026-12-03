@@ -171,12 +171,12 @@
     },
     {
       "id": "garravas",
-      "name": "Garravas",
+      "name": "Don Garravas",
       "dir": "assets/combat/garravas/",
       "char": "garravas.char.json",
       "status": "playable",
-      "origen": "canonico",
-      "notes": "Canonico de la referencia (estados MEDIDOS). Frame-data=diseno TODO_VERIFICAR.",
+      "origen": "versión final del usuario (2026-12-02, villano_sprites_uniforme.zip); atlas y char.json de tools/build_garravas_final.py",
+      "notes": "JEFE FINAL. Arte final del usuario (2026-12-02); nombre \"Don Garravas\" (usuario, 2026-12-03). Clips elegidos a ojo, cajas medidas, daño/tiempos = diseño anterior: TODO: VERIFICAR jugando. GENERADO por tools/build_garravas_final.py: no editar a mano.",
       "perfil": {
         "reo": "0313",
         "celda": "Módulo 4",

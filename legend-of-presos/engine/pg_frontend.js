@@ -331,7 +331,7 @@
     var c = campaigns && campaigns.arcade, n = c && c.solo && c.solo.length;
     if (!n){ console.warn("data/campaigns.json sin arcade.solo: el menú no sabe cuántos combates tiene el Arcade"); return; }
     MODES.arcade.m = "Campaña · " + n + " combates";
-    MODES.arcade.d = "Avanza por una escalera de " + n + " combates, supera rivales cada vez más difíciles y enfrenta a Garravas como jefe final.";
+    MODES.arcade.d = "Avanza por una escalera de " + n + " combates, supera rivales cada vez más difíciles y enfrenta a Don Garravas como jefe final.";
     MODES.arcade.facts[1][1] = n + " combates";
   }
   function PGFrontend(root, opts){
@@ -1098,7 +1098,7 @@
     main.innerHTML = '<div class="pg-res-hero pg-booth"><canvas></canvas></div><div class="pg-res-body">' +
       (TM ? '<h2 class="pg-res-win">' + (win < 0 ? "Empate" : win === 0 ? "Gana el equipo de J1" : (data.teamVs ? "Gana el equipo de J2" : "Gana el equipo de la CPU")) + '</h2>' +
             '<div class="pg-res-teams"></div><div class="pg-res-sub">' + (wc ? "Último en pie: " + esc(wc.name) : "Los dos equipos se quedaron sin luchadores") + '</div>'
-          : '<h2 class="pg-res-win">' + (campaign && campaign.complete ? "¡Garravas ha caído!" : (wc ? esc(wc.name) + (data.ids && data.ids[0] === data.ids[1] ? (win === 0 ? " (J1)" : (data.modeName === "Versus" ? " (J2)" : " (CPU)")) : "") + " gana" : "Empate")) + '</h2><div class="pg-res-sub">' + (campaign ? esc(campaignTitle) + ' · Rondas ' + data.wins[0] + ' – ' + data.wins[1] : 'Rondas ' + data.wins[0] + ' – ' + data.wins[1]) + '</div>') +
+          : '<h2 class="pg-res-win">' + (campaign && campaign.complete ? "¡Don Garravas ha caído!" : (wc ? esc(wc.name) + (data.ids && data.ids[0] === data.ids[1] ? (win === 0 ? " (J1)" : (data.modeName === "Versus" ? " (J2)" : " (CPU)")) : "") + " gana" : "Empate")) + '</h2><div class="pg-res-sub">' + (campaign ? esc(campaignTitle) + ' · Rondas ' + data.wins[0] + ' – ' + data.wins[1] : 'Rondas ' + data.wins[0] + ' – ' + data.wins[1]) + '</div>') +
       (campaign && campaign.unlocked ? '<div class="pg-res-unlock" role="status">¡Desbloqueaste a <b>' + esc(campaign.unlocked.name) + '</b>! Ya puedes elegirla en la selección de personajes.</div>' : '') +
       '<div class="pg-stat"><span class="h"></span><span class="h v">' + esc(names[0]) + '</span><span class="h v">' + esc(names[1]) + '</span>' +
       row("Daño causado", "damage") + row("Combo más largo", "maxCombo", function(v){ return v >= 2 ? v + " golpes" : "—"; })   /* 1 golpe suelto no es combo */ +
@@ -1122,7 +1122,7 @@
     var self=this, you=this._char(data.yourId), scr=this._mount("campaignEnding", { title:"La cuenta pendiente", ctx:"ESCAPE DE PUENTE GRANDE III · ARCHIVO CERRADO", wall:true, cls:"pg-ending" });
     if (this.audio){ this.audio.music("menu"); this.audio.sfx("boss"); }
     var main=el("div", "pg-main pg-ending-main");
-    main.innerHTML='<div class="pg-ending-copy"><span class="pg-cine-tag">GUADALAJARA // DESPUÉS DEL ÚLTIMO ASALTO</span><h2>Garravas cayó.</h2>'+
+    main.innerHTML='<div class="pg-ending-copy"><span class="pg-cine-tag">GUADALAJARA // DESPUÉS DEL ÚLTIMO ASALTO</span><h2>Don Garravas cayó.</h2>'+
       '<p>El penal volvió a quedar en silencio. Afuera, las luces de Guadalajara siguieron encendidas como si nada hubiera pasado.</p>'+ 
       '<p>Tobi, el Sobrino, no recuperó la vida que le robaron. Recuperó algo más peligroso: la decisión de no volver a pertenecerle a nadie.</p>'+
       '<p class="pg-ending-quote">La fuga terminó. La leyenda apenas comienza.</p></div>'+ 
