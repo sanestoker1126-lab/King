@@ -2,6 +2,31 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-03 — Joven elegante (personaje nuevo, provisional)
+
+Pedido del usuario: "También íntegras a este otro personaje" (ZIP `joven_kof_atlas_2.zip` y `joven_kof_atlas.zip`, 2026-12-03). Id nuevo `joven_kof`. El nombre visible **"Joven elegante" es PROVISIONAL**: sale del JSON de la entrega (`"character": "Joven elegante (KOF style)"`). Igual que El Gordo Tacos, se puede elegir (sello PROVISIONAL en la selección) y nunca sale como rival automático.
+
+- Nuevo `tools/build_joven_kof.py` (`--check`). `joven_kof_atlas_2.zip` trae el atlas (8×31 celdas de 424×234) y `joven_kof_atlas.json` (31 animaciones con nombre, pivote y `label_es`). `joven_kof_atlas.zip` trae los cuadros sueltos (`frames/`), 31 GIF y 8 originales. Cada cuadro se recorta a su silueta y se arman 4 hojas con celda uniforme (base, suelo, golpes, largos): de 24.6 a 6.96 megapíxeles sin perder resolución. Alto en pantalla como el resto del elenco (idle de 150 px lógicos). Las dos fuentes están archivadas con SHA-256 en `sources/entregas_2026-12-03/`.
+- 23 clips hechos con 21 de las 31 animaciones. Las otras 10 no tienen lugar en el motor: caminar atrás, backdash, agacharse, agachado quieto, guardia de pie, recibir golpe agachado, puño bajo, intro, burla y derrota. El motor usa un solo clip para caminar adelante y atrás y otro para agacharse y cubrirse, y no tiene normales agachado.
+- Comandos. Los nombres son los `label_es` de la entrega, sin "Especial:", "Súper:" ni "de pie".
+  - Normales: P = Puño débil · K = Patada débil · adelante+P = Puño fuerte · adelante+K = Patada fuerte · K en el aire = Patada en el aire (hay que cubrirse de pie).
+  - Agarre: cubrirse + P de cerca = Agarre / lanzamiento.
+  - Especiales: ↓↘→+P = Bola eléctrica (proyectil) · →↓↘+P = Uppercut eléctrico (antiaéreo, invulnerable al inicio) · ↓↘→+K = Embestida eléctrica · ↓↙←+K = Barrida agachado (baja, derriba).
+  - Súper: ↓↘→↓↘→+P = Golpe relámpago (barra llena, con cinemática).
+- La bola de los cuadros 5 y 6 del especial se separó del cuerpo y ahora es un proyectil que viaja: `assets/fx/joven_kof_fx.webp` y `joven_kof_bola` en `data/fx_library.json`. Al chocar usa la explosión azul que ya existía (`azul_explosion`; TODO: VERIFICAR si quieres otra).
+- Los tiempos salen de los cuadros dibujados con las mismas fórmulas del resto del elenco. Daños, aturdimientos y empujes son de DISEÑO (TODO: VERIFICAR jugando). Las cajas de golpe se midieron del sprite.
+- Equilibrio: sin ajuste ganaba 64 %. Con poder 0.86 gana 52 % (torneo de CPU nivel 3 con 3 semillas, 198 peleas suyas). Detalle en `config.json › balance._docJoven2026_12_03`. Ojo: con 1 semilla el mismo valor da 38 %, porque la muestra es chica.
+- `tools/build_personaje_complementario.py` ahora reemplaza su entrada del roster en su lugar. Antes la movía al final, y con otro personaje detrás su `--check` nunca quedaba al día. Su salida no cambia.
+- Regenerados: fichas del selector (`build_fichas.py`) y `data/offline_assets.json`.
+- Comprobado:
+  - Pelea en el navegador con consola limpia; cada golpe probado con script (la bola sale, viaja y pega).
+  - combo_audit 568/573: el Joven 27/27; los 5 que fallan ya fallaban antes.
+  - feel_audit igual al diseño.
+  - Determinismo: Joven contra Tobi en los dos lados, dos corridas idénticas cuadro a cuadro.
+  - arcade_bosses TODO OK.
+  - `--check` al día: build_joven_kof, build_personaje_complementario, build_fichas, build_garravas_final, build_sofi_vestia_real, build_vestia_sofi, sofi_vestia_carga, limpiar_atlas_cachorro, limpiar_lineas_atlas.
+- Desactualizados que ya venían de los commits remotos (no se tocaron): build_frame_data (calavera, bigotes), integrar_frames_20261115 (diego_cancha, wasirris), integrar_entregas_20261106 (wasirris), build_reacciones_prototipo (nadia).
+
 ## 2026-12-03 — Don Garravas: versión final del jefe
 
 Pedido del usuario: "agrega la versión final de Don Garravas" (ZIP `villano_sprites_uniforme.zip`, 2026-12-02). Confirmado por el usuario: reemplaza el arte del **jefe final** (`garravas`) y su nombre visible pasa a ser **"Don Garravas"**. El id no cambia.

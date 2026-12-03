@@ -325,6 +325,7 @@
  "balance": {
   "_doc": "EQUILIBRIO (engine/pg_sim.js: charPow/charBal/moveCap). chars = 'poder' m de cada personaje: pega ×√m y recibe ÷√m (en un intercambio la proporción es m_A/m_B; así los números por golpe quedan normales). Compensa kits con poco alcance o pocos movimientos. superMax/hiddenMax = tope de daño TOTAL de un súper / súper oculto. Calibrado con tools/qa_20261106/calibrar_balance.cjs (torneos CPU contra CPU, nivel 3): es una aproximación con la IA, no con humanos. DISEÑO: TODO: VERIFICAR jugando.",
   "_docGarravas2026_12_03": "Don Garravas (arte final, tools/build_garravas_final.py) ganaba 67 % con 0.893; bajado a 0.82 -> 56 % (antes del arte nuevo: 64 %). balance_roster.cjs nivel 3.",
+  "_docJoven2026_12_03": "Joven elegante (joven_kof, tools/build_joven_kof.py): sin ajuste (1.0) ganaba 64 % con 1 semilla. Con 3 semillas (balance_roster.cjs . 3 3, 198 peleas suyas, mismas semillas): 0.85 -> 49 %, 0.86 -> 52 %, 0.87 -> 52 %, 0.88 -> 54 %, 0.90 -> 58 %, 0.93 -> 63 %. Elegido 0.86. OJO: con 1 semilla (66 peleas) el mismo 0.86 da 38 % y 0.93 da 50 %; para decidir, usar 3 semillas.",
   "enabled": true,
   "superMax": 60,
   "hiddenMax": 72,
@@ -342,6 +343,7 @@
    "garravas": 0.82,
    "gasu_harlequin": 0.654,
    "gordo": 0.697,
+   "joven_kof": 0.86,
    "luchador_v2": 0.74,
    "mateo": 0.682,
    "mecanico": 0.954,

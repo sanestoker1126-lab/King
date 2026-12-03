@@ -7,8 +7,8 @@
  ],
  "cols": 8,
  "rows": 5,
- "sha256": "b55a13afe907b4dcc9f0be83f4e5c2d853edaa1bc7d225e2bc20dd0031911e33",
- "srcSha256": "506f1f2e6678e9ca5823764304ea17b1bf3557c20eabae1ecd0dc126ddbd8898",
+ "sha256": "59c869deb4ed55381584497b674ce2544875a6bc2dfa11b5cd02df05db3c1d2d",
+ "srcSha256": "3f96bb41e4355155b09b8c77b32abe5a002c02523987fc6d34a5a429ea11a225",
  "index": {
   "personaje_08": 0,
   "wasirris": 1,
@@ -42,7 +42,8 @@
   "sofi": 29,
   "el_aedillo": 30,
   "el_paisa_sistem": 31,
-  "personaje_complementario": 32
+  "personaje_complementario": 32,
+  "joven_kof": 33
  },
  "bg": {
   "file": "assets/ui/selector_fondo.webp",

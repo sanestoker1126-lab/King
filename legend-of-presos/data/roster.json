@@ -541,6 +541,22 @@
         "alias": null,
         "src": "sin expediente (personaje nuevo)"
       }
+    },
+    {
+      "id": "joven_kof",
+      "name": "Joven elegante",
+      "dir": "assets/combat/joven_kof/",
+      "char": "joven_kof.char.json",
+      "status": "playable",
+      "provisional": true,
+      "origen": "ZIPs del usuario joven_kof_atlas_2.zip + joven_kof_atlas.zip (sources/entregas_2026-12-03/); hojas y char.json de tools/build_joven_kof.py",
+      "notes": "Personaje NUEVO (2026-12-03), PROVISIONAL: nombre \"Joven elegante\" tomado del JSON de la entrega; falta su nombre, ficha y lugar en la historia (TODO: VERIFICAR con el usuario). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. GENERADO por tools/build_joven_kof.py: no editar a mano.",
+      "perfil": {
+        "reo": null,
+        "celda": null,
+        "alias": null,
+        "src": "sin expediente (personaje nuevo)"
+      }
     }
   ],
   "_resueltos": {

@@ -207,7 +207,10 @@ def main():
              "notes": "Personaje NUEVO (2026-11-13), PROVISIONAL: nombre \"El Gordo Tacos\" dado por el usuario (2026-11-19); falta su ficha y lugar en "
                       "la historia (TODO: VERIFICAR). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. GENERADO por %s: no editar a mano." % TOOL,
              "perfil": {"reo": None, "celda": None, "alias": None, "src": "sin expediente (personaje nuevo)"}}
-    R["characters"] = [c for c in R["characters"] if c["id"] != CID] + [entry]
+    # en su lugar (antes se movía al final: con otro personaje nuevo detrás, como tools/build_joven_kof.py, nunca quedaba al día)
+    lst = R["characters"]; pos = next((k for k, c in enumerate(lst) if c["id"] == CID), None)
+    if pos is None: lst.append(entry)
+    else: lst[pos] = entry
     ind = 1 if json.dumps(json.loads(rtxt0), ensure_ascii=False, indent=1) + "\n" == rtxt0 else 2
     rtxt = json.dumps(R, ensure_ascii=False, indent=ind) + "\n"
     for w in warn: print("AVISO:", w)

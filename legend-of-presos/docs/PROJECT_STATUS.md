@@ -8,6 +8,12 @@
 - Wasirris: K.O., mareo y victoria con arte nuevo. Cachorro (antes "Personaje 08"): K.O. y victoria con arte nuevo.
 - Jugabilidad intacta: las peleas CPU contra CPU con semilla fija dan el mismo resultado cuadro a cuadro que antes de esta entrega (`tools/qa_20261106/determinism.cjs`).
 
+## Al 2026-12-03 (Joven elegante)
+- Personaje nuevo `joven_kof`, nombre PROVISIONAL "Joven elegante" (sale del JSON de la entrega). Se puede elegir (sello PROVISIONAL en la selección); nunca sale como rival automático. Lo genera `tools/build_joven_kof.py`.
+- Usa 21 de las 31 animaciones de la entrega. Las otras 10 no tienen lugar en el motor: caminar atrás, backdash, agacharse y agachado quieto, guardia de pie, recibir golpe agachado, puño bajo, intro, burla y derrota. El motor usa un solo clip para caminar adelante y atrás y otro para agacharse y cubrirse, y no tiene golpes normales agachado.
+- Tiempos y daños = DISEÑO con las fórmulas del resto del elenco; falta revisarlo jugando.
+- Comprobado en el navegador (consola limpia), combos 27/27, determinismo y equilibrio contra la CPU.
+
 ## Al 2026-12-03 (Don Garravas)
 - Jefe final `garravas` con su arte final y nombre "Don Garravas". Clips elegidos a ojo de una hoja sin nombres: falta revisarlo jugando. Sin carrera ni mareo propios.
 
