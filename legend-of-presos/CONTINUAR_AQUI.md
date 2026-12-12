@@ -6,7 +6,8 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
 - Repo `sanestoker1126-lab/King`, carpeta `legend-of-presos/`.
 - Ramas: `claude/legend-presos-characters-backgrounds-p7c99g` (PR #1 y #2 ya fusionados a `main`; sus 3 últimos commits, del 13 y 14-11, todavía no). Lo del 2026-11-15 está en `ccr-f312e5dd-m4ve03`, que parte de esa rama.
 - Entrada real del juego: `game.html`. Necesita servidor http; en PC están `JUGAR_Windows.bat`, `JUGAR_Mac.command` y `jugar_Linux.sh`.
-- Manifiesto: `MANIFEST_SHA256.txt`. Para verificarlo: `sha256sum -c --quiet MANIFEST_SHA256.txt`.
+- Manifiesto: `MANIFEST_SHA256.txt`. Para verificarlo: `sha256sum -c --quiet MANIFEST_SHA256.txt`. Para regenerarlo (después de `git add`): `python3 -I tools/manifiesto_sha256.py` (`--check`).
+- ZIP para jugar en PC: `python3 -I tools/empaquetar_pc.py <salida.zip>`. Lleva su propio manifiesto (solo lo que va dentro) y lo comprueba extrayéndolo en limpio. No usar el manifiesto del repo dentro del ZIP.
 
 ## Lo último hecho
 1. **Jefes.**
@@ -61,6 +62,10 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
 
 17. **Personaje maestro (2026-12-12, PROVISIONAL).** Id `personaje_maestro`, nombre visible "Personaje nuevo" (**pendiente del usuario: nombre definitivo**). Atlas limpiado con 5 reglas (aura fade, manchas negras, piezas flotantes, ráfagas de puño cruzadas, hitbox fallback). Todo lo genera `python3 -I tools/build_personaje_maestro.py` (`--check`). Equilibrio 1.08 → 50 % (ver `config.json › balance._docMaestro2026_12_11`). Después de correrlo: `python3 -I tools/build_fichas.py`. Pendiente del usuario: nombre definitivo, ficha e historia, y si entra a la campaña. Defectos visuales conocidos en el CHANGELOG. **No editar a mano** lo generado en `assets/combat/personaje_maestro/`.
 
+18. **Peleadora (2026-12-12, PROVISIONAL).** Id `peleadora`, nombre visible "Peleadora" (sale del JSON de la entrega). El usuario la mandó como "Valentina Niebla" y decidió que sean **dos personajes**: la Valentina Niebla de antes no cambia. ZIP `peleadora_atlas_maestro_1.zip` archivado en `sources/entregas_2026-12-12/`. Todo lo genera `python3 -I tools/build_peleadora.py` (`--check`; `--medir` imprime el alcance de cada cuadro): hojas, char.json, entrada del roster y lista offline. Mezcla dos atuendos (el usuario pidió usarlo tal cual). Sin proyectil (la entrega no trae efectos). Equilibrio 1.16 → 50 % (`config.json › balance._docPeleadora2026_12_12`). Después de correrlo: `python3 -I tools/build_fichas.py`. Prueba: `node tools/qa_20261106/peleadora_browser.cjs http://127.0.0.1:8000 <prefijo>`. Pendiente del usuario: nombre definitivo, ficha e historia, y si entra a la campaña. **No editar a mano** lo generado en `assets/combat/peleadora/`.
+
+19. **Motor: la carrera no se anima (todos los personajes, sin cambiar).** En DASH el clip `run` no avanza (`engine/pg_sim.js`, rama `S.DASH` sin `advClip`): se ve solo su primer cuadro. Arreglo de una línea pendiente de aprobación porque toca la simulación.
+
 ## Cómo probar (herramientas de este repo)
 ```bash
 cd legend-of-presos
@@ -71,7 +76,7 @@ node tools/qa_20261106/arcade_bosses.cjs .             # campaña: jefe/sub-jefa
 python3 -I tools/build_frame_data.py --check           # tiempos de especiales al día
 python3 -I tools/integrar_frames_20261115.py --check   # entrega 2026-11-15 al día
 node tools/qa_20261106/feel_audit.cjs . all            # ventaja, multi-golpes, cadenas en MAX
-node tools/qa_20261106/combo_audit.cjs . all           # cadenas cancelInto (540/546)
+node tools/qa_20261106/combo_audit.cjs . all           # cadenas cancelInto (619/628 el 2026-12-12)
 node tools/qa_20261106/frames1115_browser.cjs http://127.0.0.1:8000 <prefijo_capturas>
 node tools/qa_20261106/touch_browser.cjs http://127.0.0.1:8000 <prefijo>       # controles táctiles con toques reales
 node tools/qa_20261106/menu_flow_browser.cjs http://127.0.0.1:8000 <prefijo>   # menú -> pelea en teléfono y PC
@@ -89,8 +94,10 @@ python3 -I tools/build_garravas_final.py --check        # Don Garravas (jefe fin
 python3 -I tools/build_joven_kof.py --check             # Joven elegante (personaje nuevo) al día
 python3 -I tools/build_personaje_complementario.py --check   # El Gordo Tacos al día
 python3 -I tools/integrar_semillas_20261211.py --check  # Semillas poses extra al día
-python3 -I tools/build_personaje_maestro.py --check     # Personaje maestro al día
+python3 -I tools/build_personaje_maestro.py --check     # Personaje maestro al día (con Pillow 13; con Pillow 12 da DESACTUALIZADO)
 node tools/qa_20261106/maestro_browser.cjs http://127.0.0.1:8000 <prefijo>  # golpes, especiales y clips del Maestro
+python3 -I tools/build_peleadora.py --check              # Peleadora al día (con Pillow 13; con Pillow 12 da DESACTUALIZADO, ver CHANGELOG)
+node tools/qa_20261106/peleadora_browser.cjs http://127.0.0.1:8000 <prefijo>  # golpes, especiales y clips de la Peleadora
 node tools/qa_20261106/selector_perf.cjs http://127.0.0.1:8000   # MB al abrir la selección y fluidez del carrusel
 node tools/qa_20261106/ai_stats.cjs . 3 24                                     # qué hace la CPU (especiales, combos, súpers)
 node tools/qa_20261106/bosses_check.cjs <copia_anterior> .   # determinismo + mods por integrante

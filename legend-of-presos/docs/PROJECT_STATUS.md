@@ -8,11 +8,17 @@
 - Wasirris: K.O., mareo y victoria con arte nuevo. Cachorro (antes "Personaje 08"): K.O. y victoria con arte nuevo.
 - Jugabilidad intacta: las peleas CPU contra CPU con semilla fija dan el mismo resultado cuadro a cuadro que antes de esta entrega (`tools/qa_20261106/determinism.cjs`).
 
+## Al 2026-12-12 (Peleadora)
+- **Peleadora** (`peleadora`): personaje nuevo PROVISIONAL. El usuario la mandó como "Valentina Niebla" y decidió que sean dos personajes; la Valentina Niebla de antes no cambia. 24 clips, 5 especiales + 1 súper, sin proyectil. Mezcla dos atuendos (pedido del usuario). Equilibrio 1.16 → 50 %. Script: `tools/build_peleadora.py`. **Falta nombre definitivo del usuario.**
+- Comprobado: navegador con consola limpia (12 golpes con su comando real, caminar, correr, agacharse, recibir, mareo, K.O. y victoria), combos 619/628 (los 9 fallos ya estaban antes de la Peleadora: 5 viejos + 4 del personaje maestro), feel_audit igual al diseño, determinismo y `--check` (ver CHANGELOG).
+- **Motor**: la carrera (DASH) no anima su clip en ningún personaje (se ve el primer cuadro). Sin cambiar; pendiente de aprobación.
+- El roster tiene 38 entradas: 36 jugables (8 con sello PROVISIONAL: don_garras, warriza_wasa, wasita, el_aedillo, personaje_complementario, joven_kof, personaje_maestro y peleadora), `mateo_alcaide` sin atlas y `nina_kof` sin datos.
+
 ## Al 2026-12-12 (Semillas + Personaje maestro)
 - **Semillas** tiene 3 clips nuevos (dizzy, ko_fall, victory_pose) generados de la entrega `semillas_animaciones_1.zip`. Script: `tools/integrar_semillas_20261211.py`.
 - **Personaje maestro** (`personaje_maestro`): nuevo personaje PROVISIONAL, nombre visible "Personaje nuevo". Atlas limpiado con 5 reglas (aura fade, manchas negras, piezas flotantes, ráfagas de puño, fallback de hitbox). 23 clips, 4 especiales + 1 súper, proyectil. Balance 1.08 → 50 %. Script: `tools/build_personaje_maestro.py`. Defectos visuales conocidos documentados en el CHANGELOG. **Falta nombre definitivo del usuario.**
 - Nota: `build_sofi_vestia_real --check` reporta DESACTUALIZADO solo por diferencias en Pillow 13 (premultiplicación LANCZOS); el char.json y los FX son idénticos. No es una regresión de esta entrega.
-- 33 personajes en el roster (32 anteriores + personaje_maestro). Todos jugables; personaje_maestro y joven_kof tienen sello PROVISIONAL.
+- Ese día el roster tenía 37 entradas: 35 jugables (7 con sello PROVISIONAL), `mateo_alcaide` sin atlas y `nina_kof` sin datos. (Una versión anterior de esta línea decía "33 personajes" y luego nombraba solo 2 provisionales: las dos cosas estaban mal.)
 
 ## Al 2026-12-03 (Joven elegante)
 - Personaje nuevo `joven_kof`, nombre PROVISIONAL "Joven elegante" (sale del JSON de la entrega). Se puede elegir (sello PROVISIONAL en la selección); nunca sale como rival automático. Lo genera `tools/build_joven_kof.py`.

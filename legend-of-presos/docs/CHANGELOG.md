@@ -2,6 +2,56 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-12 — Peleadora (personaje nuevo, provisional)
+
+Entrega del usuario: `peleadora_atlas_maestro_1.zip`, con el texto "Esta es Valentina niebla … me equivoqué de proyecto, este es otra versión anterior". Se buscó otra versión más nueva del proyecto: no la hay (las otras ramas y repos son otros juegos, o versiones con otro motor y sin Valentina). Respuestas del usuario a las preguntas:
+- Proyecto: **"Aquí, en este"**.
+- El arte no es la Valentina Niebla del juego (pelo negro, traje blanco, 81 cuadros): **"Que sean dos personajes"**. La Valentina Niebla de antes **no cambia**.
+- El atlas mezcla dos atuendos: **"Usar todo tal cual"**.
+
+Id nuevo `peleadora`. Nombre visible **"Peleadora" — PROVISIONAL** (sale del JSON: "Atlas maestro — peleadora"). Se puede elegir (sello PROVISIONAL); no sale como rival automático. ZIP archivado con SHA-256 en `sources/entregas_2026-12-12/`. Todo lo genera `python3 -I tools/build_peleadora.py` (`--check`; `--medir` imprime el alcance de cada cuadro): 4 hojas (base, suelo, golpes, especiales; 6.43 MP en total), char.json, entrada del roster y lista offline.
+
+**Arte de la entrega**: atlas de 4096×3427 con 219 cuadros recortados de 8 hojas fuente que no vienen; alfa suave. Mujer pelirroja, chamarra azul verdosa con emblema de ave. Dos atuendos: pantalón verde olivo con chamarra corta (guardia, golpes, reacciones) y pantalón gris oscuro con camisa (caminar, correr, victoria y varios ataques). Cada clip sale de una sola fila, así que el atuendo no cambia a media animación, pero sí entre clips (p. ej. de la guardia a caminar).
+
+**Limpieza**:
+- Borde naranja de 1 a 3 px (resto del fondo naranja) alrededor de toda la silueta, también en píxeles opacos. El color de esos 3 px se toma del píxel de adentro más cercano; el alfa no se toca. Revisado sobre fondo oscuro, claro y verde: ya no se ve. El pelo sigue rojizo y las agujetas rojas de las botas (dibujadas) se quedan.
+- Pedazos del cuadro vecino dentro del recorte en 104, 105, 108 y 109 (correr): quitados (1880 px).
+
+**Clips** (24): idle, walk, run, crouch_guard, jump_mobility, hurt, damage_fall, down, ko_fall, recovery_pose, victory_pose, dizzy, front_grab · atk_lp, atk_hp, atk_lk, atk_hk, atk_jk, atk_sweep · atk_palm, atk_upper, atk_rush, atk_flykick, atk_super. Orden de cada clip = izquierda a derecha en su fila; filas elegidas a ojo (TODO: VERIFICAR). Se usan 133 de los 219 cuadros; la lista de los que no se usan y por qué está en el encabezado del script. El agachado no usa el cuadro 51: su coleta sale naranja chillón (es el color del dibujo, no el borde) y es el cuadro que se queda en pantalla.
+
+**Comandos** (PROVISIONALES; TODO: VERIFICAR jugando):
+- P = Puño · K = Patada · →+P = Golpe fuerte · →+K = Patada fuerte · K en el aire = Patada Aérea · cubrirse + P de cerca = Agarre.
+- Especiales: ↓↘→+P = Golpe de palma · →↓↘+P = Gancho ascendente (antiaéreo, invulnerable al inicio; alcance corto: a 70 px no llega, a 50 sí) · ↓↘→+K = Embestida (avanza) · ↓↙←+K = Barrida (baja, derriba) · →↓↘+K = Patada voladora (avanza, sube dibujada).
+- Súper: ↓↘→↓↘→+P = Puñetazo de carrera (barra llena, con cinemática).
+- **Sin proyectil**: las hojas fuente se llaman "sin efectos" y no traen energía dibujada; la palma es un golpe cercano. No se inventó un efecto.
+
+**Daños** (base del char.json): puño 12, patada 16, golpe fuerte 20, patada fuerte 22, patada aérea 14, agarre 30, palma 20, gancho 26, embestida 22, barrida 18, patada voladora 20, súper 55. En el navegador contra Tobi, ya con el equilibrio 1.16, midieron 13, 18, 22, 25, 16, 34, 22, 29, 25, 20, 22 y 62: ella pega ×√1.16 y Tobi recibe ÷√0.918 (`charPow` en `engine/pg_sim.js`), así que el número exacto depende del rival. El tope de súper (60) se aplica al daño base (55), por eso la súper marca 62.
+
+**Cajas de golpe** medidas del sprite: puño {46, −128, 32, 21} · patada {46, −98, 41, 30} · golpe fuerte {46, −126, 31, 22} · patada fuerte {46, −127, 36, 30} · patada aérea {46, −84, 47, 50} · agarre hold 69 · palma {6, −138, 63, 70} · gancho {−4, −160, 38, 107} · embestida {−9, −121, 59, 71} · barrida {47, −54, 65, 50} · patada voladora {46, −118, 47, 49} · súper {9, −127, 53, 53}. Palma, embestida y súper sobresalen poco de la guardia (el brazo es delgado o el pecho queda fijo), así que su caja es la franja del frente (regla `PROT_MIN`, como en el personaje maestro).
+
+**Equilibrio**: m=1.0 → 32.9 %; m=1.16 → 50.0 % (CPU nivel 3, 3 semillas, 210 peleas suyas). Elegido 1.16 (`config.json › balance._docPeleadora2026_12_12`). En el torneo completo (`balance_roster.cjs . 3 3`, 3780 peleas) queda en 50 %. Agregarla cambia las semillas de todas las parejas: los demás se movieron hasta ±11 puntos (con ~210 peleas por personaje el ruido es ±3.5 puntos por sigma). No se recalibró a nadie más.
+
+**Comprobado**:
+- Navegador (`node tools/qa_20261106/peleadora_browser.cjs http://127.0.0.1:8000 <prefijo>`): los 12 golpes salen con su comando real y conectan; caminar, correr, agacharse, recibir golpe (`hurt`), mareo, K.O. (`ko_fall`) y victoria (`victory_pose`). Consola limpia.
+- combo_audit: 619/628. Las 28 cadenas de la Peleadora completan; los 9 fallos son los mismos de antes (5 viejos + 4 del personaje maestro).
+- feel_audit: ventajas iguales a su clase (puño +4/+1, patada +3/−1, golpe fuerte +3/−3, patada fuerte +2/−4, especiales +2/−5, gancho derriba/−14, barrida derriba/−8, súper +4/−14); 4/4 cadenas en MAX.
+- Determinismo: Tobi contra La Tapia y La Tapia contra el personaje maestro, idénticos cuadro a cuadro contra el commit anterior; la Peleadora contra Tobi y contra el personaje maestro, dos corridas idénticas.
+- `--check` al día (Pillow 13.0.0, el de este entorno): build_peleadora, build_personaje_maestro, build_joven_kof, build_fichas, integrar_semillas_20261211, build_garravas_final, build_personaje_complementario, sofi_vestia_carga, limpiar_atlas_cachorro, limpiar_lineas_atlas. Desactualizados que ya venían de antes (no se tocaron): integrar_entregas_20261106 (wasirris), build_frame_data (calavera, bigotes). `build_sofi_vestia_real` da DESACTUALIZADO con Pillow 13 y "al día" con Pillow 12.0.0 (es el falso aviso de la nota de Pillow 13, más abajo).
+- `auditar_atlas.py --solo-usadas`: 157 hojas revisadas; las 4 de la Peleadora no salen en la lista de problemas (los 23 avisos son de otros personajes y ya estaban).
+- `selector_perf.cjs`, comparado con el commit anterior en la misma máquina, 3 rondas cada uno: antes 55–57 fps, peor cuadro 100–117 ms; ahora 55–58 fps, peor cuadro 67–133 ms; abrir la selección 1.8–3.0 MB en los dos. La ficha 36 no cambia nada medible. El peor cuadro es ruidoso en este entorno.
+- No están en este repo (no se corrieron): `tools/test_sim.js`, `tools/validate_data.py`, `tools/run_regression.sh`.
+
+**Hallazgo del motor (todos los personajes, NO se cambió)**: al correr (estado DASH) el clip `run` no avanza: `engine/pg_sim.js`, rama `S.DASH`, no llama `advClip`. Todos corren congelados en el primer cuadro de su carrera (la prueba lo mide: el reloj del clip sigue en 1 después de 12 frames corriendo). Arreglarlo es una línea, pero toca la simulación (cambia `clipTime` durante la carrera); se deja para cuando lo apruebes.
+
+**Debilidades conocidas** (TODO: VERIFICAR jugando):
+- Animaciones, orden y cuadros de impacto elegidos a ojo.
+- El atuendo cambia entre clips (así lo pidió el usuario).
+- Nombre, ficha e historia PROVISIONALES.
+- Daños, empujes y avances = DISEÑO, no medidos de un juego.
+- Las hojas se reducen con LANCZOS y el resultado depende de la versión de Pillow. Medido: con Pillow 12.0.0, `build_peleadora --check` da DESACTUALIZADO. Los datos de juego del char.json (cajas, pivotes, tiempos) salen idénticos; solo cambian los sha256 de las 4 hojas. Cambia entre 0.4 % y 1.7 % de los píxeles, todos de borde casi transparente (alfa ≤ 25 donde el color cambia mucho), y la diferencia visible máxima es 14/255 en pocos píxeles. `build_personaje_maestro` también da DESACTUALIZADO con Pillow 12 (golpes.png y char.json); ese no se analizó a fondo. Regenerar con Pillow 13.
+
+**Herramientas nuevas de este día**: `tools/manifiesto_sha256.py` (regenera y comprueba `MANIFEST_SHA256.txt` desde `git ls-files`) y `tools/empaquetar_pc.py` (ZIP para PC con su propio manifiesto, comprobado extrayéndolo en limpio).
+
 ## 2026-12-12 — Semillas (poses extra) + Personaje maestro (nuevo, provisional)
 
 ### ZIPs recibidos (2026-12-11)
@@ -12,43 +62,41 @@
 
 ### Semillas — poses extra (animaciones nuevas)
 ZIP `semillas_animaciones_1.zip` (archivado con SHA-256). Script: `python3 -I tools/integrar_semillas_20261211.py` (`--check`).
-- 3 clips nuevos: `dizzy` (8 cuadros, loop), `ko_fall` (8 cuadros, hold), `victory_pose` (8 cuadros, loop).
-- Hoja nueva `assets/combat/semillas/semillas_poses_extra.png` (8×3 celdas); `semillas.char.json` actualizado.
+- 3 clips nuevos: `dizzy` (8 cuadros, 8 fps, en bucle), `ko_fall` (8 cuadros, 10 fps, se queda en el último), `victory_pose` (8 cuadros, 8 fps, sin bucle).
+- Hoja nueva `assets/combat/semillas/semillas_poses_extra.png` (8×3 celdas de 130×130); `semillas.char.json` actualizado.
 - Clips anteriores (idle, walk, crouch_guard, damage_fall, run, etc.) sin cambio.
 
 ### Personaje maestro (nuevo, provisional)
 ZIP `atlas_maestro_personaje.zip` (archivado con SHA-256). Script: `python3 -I tools/build_personaje_maestro.py` (`--check`).
 Id interno: `personaje_maestro`. Nombre visible: **"Personaje nuevo" — PROVISIONAL** (el usuario no ha dado nombre definitivo).
 
-**Limpieza del atlas** (el PNG venía con colores de relleno del fondo):
+**Limpieza del atlas** (venía con auras cortadas por la cuadrícula, manchas negras sólidas y piezas sueltas en la celda vecina):
 - `desvanecer_cortes`: fade suave en el borde de cada celda, radio 24 px; protege el cuerpo (componente oscura más grande); la aura (píxeles brillantes o muy azules fuera del cuerpo) se desvanece por distancia (smoothstep).
 - `restos_oscuros`: elimina manchas negras sólidas (≥150 px, max-RGB ≤6, borde ≥20 % vacío) + 2 px de orla oscura. Corrigió los frames 196, 202 y 203.
 - `PEGADO`: piezas flotantes de un frame que tocan el borde de otro frame se reasignan al frame correcto (umbral 20 px de contacto). Devolvió los tops del aura del súper que aparecían bajo la fila de embestidas.
 - `DESTELLO`: ráfagas de puño que cruzaban la cuadrícula se recortan a 60 px del borde izquierdo, fuera del cuerpo, y se mueven al frame anterior. Corrigió los pares 210→211, 211→212, 212→213 y 202→203.
-- `PROT_MIN`: si una pose sobresale menos de 2 % del idle, la hitbox se mide por la franja frontal (fallback). Corrigió rush frames 4 y super frame 7.
+- `PROT_MIN`: si una pose sobresale del idle menos del 2 % de su silueta, la caja de golpe se mide en la franja frontal. Se usó en `atk_rush[4]` (sobresale 19 px) y `atk_super[7]` (66 px).
 - `FADE = 24`: banda de cross-fade del proyectil ensanchada de 8 a 24 px; borde más suave.
 
-**Clips** (23 clips, 25 cuadros aprox. de los que se tenían):
-- Normales: idle, walk, crouch_guard, damage_fall, down, recovery_pose, hurt, dizzy, ko_fall, victory_pose, front_grab (agarre).
-- Normales de combate: atk_punch, atk_kick, atk_heavy_punch, atk_heavy_kick, j_kick, atk_barrida.
-- Especiales: atk_bola_energia (proyectil), atk_gancho_energia (antiaéreo), atk_embestida_energia (embestida), atk_rush (4 hits consecutivos).
-- Súper: atk_super.
+**Clips** (23, nombres reales del char.json):
+- Movimiento y reacciones (13): idle, walk, run, crouch_guard, jump_mobility, hurt, damage_fall, down, ko_fall, recovery_pose, victory_pose, dizzy, front_grab (agarre).
+- Normales (6): atk_lp (puño), atk_hp (golpe fuerte), atk_lk (patada), atk_hk (patada fuerte), atk_jk (patada aérea), atk_sweep (barrida).
+- Especiales y súper (4): atk_proj (bola), atk_upper (gancho), atk_rush (embestida), atk_super (súper).
 
-**Comandos** (PROVISIONAL — se eligieron por analogía con el elenco; TODO: VERIFICAR jugando):
-- P = Puño · K = Patada · →+P = Puño fuerte · →+K = Patada fuerte · K aire = Patada aérea.
-- Agarre: Guardia+P de cerca.
-- ↓↘→+P = Bola de energía (proyectil) · →↓↘+P = Gancho de energía (antiaéreo) · ↓↘→+K = Embestida de energía · ↓↓+K = Barrida.
-- ↓↘→↓↘→+P = Súper energía (barra llena).
+**Comandos** (PROVISIONALES, elegidos por analogía con el elenco; TODO: VERIFICAR jugando):
+- P = Puño · K = Patada · →+P = Golpe fuerte · →+K = Patada fuerte · K en el aire = Patada Aérea.
+- Agarre: cubrirse + P de cerca.
+- Especiales: ↓↘→+P = Bola de energía (proyectil) · →↓↘+P = Gancho de energía (antiaéreo) · ↓↘→+K = Embestida de energía · ↓↙←+K = Barrida.
+- Súper: ↓↘→↓↘→+P = Súper de energía (barra llena).
 
-**Daños verificados en navegador** (todos los golpes probados con `maestro_browser.cjs`):
-puño 13, patada 17, puño fuerte 21, patada fuerte 23, patada aérea 15, bola 21, súper 57, agarre 31, barrida 19, gancho 27, embestida 23.
+**Daños**: base del char.json: puño 12, patada 16, golpe fuerte 20, patada fuerte 22, patada aérea 14, agarre 30, bola 20, gancho 26, embestida 22, barrida 18, súper 55. En el navegador (`maestro_browser.cjs`) midieron 13, 17, 21, 23, 15, 31, 21, 27, 23, 19 y 57: el poder 1.08 se reparte (pega ×√m y recibe ÷√m, `charPow` en `engine/pg_sim.js`), así que el número exacto depende del rival.
 
 **Hitboxes medidas del sprite**:
 punch {47, −133, 34, 26} · kick {47, −100, 26, 31} · heavy_punch {47, −131, 34, 30} · heavy_kick {47, −130, 35, 34} · j_kick {47, −87, 29, 52} · agarre hold 70 · bola 46×64, spawn +127/−103 · gancho {−4, −177, 61, 125} · embestida {5, −123, 53, 66} · barrida {47, −29, 27, 25} · súper {5, −148, 70, 95}.
 
 **Equilibrio**: m=1.0 → 41 %, m=1.08 → 50.2 % (torneo CPU nv.3, 3 semillas, 204 peleas). Se eligió 1.08. Detalle en `config.json › balance._docMaestro2026_12_11`.
 
-**Combo audit**: 23/27 (27 cadenas del Personaje maestro; las 4 que fallan son normal→bola_energia, porque la bola arranca en el frame 6 con startup 12, dos frames más que el Joven. No es un error: es fiel al arte). Roster completo 591/600; los 9 fallos restantes ya existían.
+**Combo audit**: 23/27 (27 cadenas del Personaje maestro; las 4 que fallan son normal→bola_energia, porque la bola arranca en el frame 6 con startup 12, dos frames más que el Joven. No es un error: es fiel al arte). Roster completo 591/600: 5 fallos ya existían (morado 1, gordo 2, el_paisa_sistem 1, personaje_complementario 1) y 4 son los del Personaje maestro.
 
 **Nota Pillow 13**: `build_sofi_vestia_real --check` reporta DESACTUALIZADO (8999 px difieren) en este entorno (Pillow 13.0.0). Bajo Pillow 12.0.0 el mismo check da "al día". La causa es el modo de premultiplicación de LANCZOS en Pillow 13. Vestía no se regeneró: su char.json, FX y fx_library son idénticos. Este entorno también puede causar falsos DESACTUALIZADO en otros generadores que usan LANCZOS; verificar con la venv de Pillow 12 si hay dudas.
 
@@ -64,7 +112,9 @@ punch {47, −133, 34, 26} · kick {47, −100, 26, 31} · heavy_punch {47, −1
 - Filas sin uso en el atlas (no se eliminan porque no estorban).
 - Nombre, ficha e historia PROVISIONALES.
 
-**Comprobado**: consola limpia (solo aviso de memoria de combates anteriores), todos los golpes en el navegador, dizzy/KO/victoria del Maestro y de Semillas. `--check` al día: build_personaje_maestro, integrar_semillas_20261211, build_fichas, build_joven_kof, build_garravas_final, build_personaje_complementario, sofi_vestia_carga, limpiar_atlas_cachorro, limpiar_lineas_atlas.
+**Comprobado**: consola limpia (solo aviso de memoria de combates anteriores), todos los golpes en el navegador, dizzy/KO/victoria del Maestro y de Semillas. `--check` al día: build_personaje_maestro, integrar_semillas_20261211, build_fichas, build_joven_kof, build_garravas_final, build_personaje_complementario, sofi_vestia_carga, limpiar_atlas_cachorro, limpiar_lineas_atlas. Desactualizados que ya venían de antes (no se tocaron): integrar_entregas_20261106 (wasirris), build_frame_data (calavera, bigotes), integrar_frames_20261115 (diego_cancha, wasirris), build_reacciones_prototipo.
+
+**Corrección (2026-12-12, después de entregar)**: la primera versión de esta entrada tenía datos escritos de memoria y salieron mal: la barrida decía ↓↓+K, los nombres de clips no eran los del char.json, la victoria de Semillas decía "en bucle" y los 9 fallos de combos decían "ya existían". Arriba ya están los datos verificados contra los archivos. El ZIP de PC de esa entrega llevaba el manifiesto del repo (806 entradas, 422 sin archivo dentro del ZIP); desde ahora el ZIP se arma con `tools/empaquetar_pc.py`, que escribe y comprueba su propio manifiesto.
 
 ## 2026-12-03 — Joven elegante (personaje nuevo, provisional)
 

@@ -573,6 +573,22 @@
         "alias": null,
         "src": "sin expediente (personaje nuevo)"
       }
+    },
+    {
+      "id": "peleadora",
+      "name": "Peleadora",
+      "dir": "assets/combat/peleadora/",
+      "char": "peleadora.char.json",
+      "status": "playable",
+      "provisional": true,
+      "origen": "ZIP del usuario peleadora_atlas_maestro_1.zip (sources/entregas_2026-12-12/); hojas y char.json de tools/build_peleadora.py",
+      "notes": "Personaje NUEVO (2026-12-12), PROVISIONAL y SIN NOMBRE: el usuario la mandó como \"Valentina Niebla\" y decidió que sean dos personajes (la Valentina Niebla de antes no cambia). Falta nombre, ficha y lugar en la historia (TODO: VERIFICAR con el usuario). Se puede elegir; no sale como rival automático. Animaciones armadas a ojo; frame-data y daños = DISEÑO. GENERADO por tools/build_peleadora.py: no editar a mano.",
+      "perfil": {
+        "reo": null,
+        "celda": null,
+        "alias": null,
+        "src": "sin expediente (personaje nuevo)"
+      }
     }
   ],
   "_resueltos": {

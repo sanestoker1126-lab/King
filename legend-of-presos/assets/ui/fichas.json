@@ -7,8 +7,8 @@
  ],
  "cols": 8,
  "rows": 5,
- "sha256": "5e1fe0dd2d2db6b4ce639bbe842fdf7e173d9e895f0197c02f29b6710ae5ba30",
- "srcSha256": "78c601daf060d45e31e8e74b824c005ae5c7b90e2dabb3eaf14ba0d9abbb2648",
+ "sha256": "e7872843d9ecfa58546e1d5da9eebc4f15c8921b2b74e0367ebe228bb8339768",
+ "srcSha256": "9fffa295113b28c5bfe218d64b65f9d9627c09129bff1259936649e3dcb199b2",
  "index": {
   "personaje_08": 0,
   "wasirris": 1,
@@ -44,7 +44,8 @@
   "el_paisa_sistem": 31,
   "personaje_complementario": 32,
   "joven_kof": 33,
-  "personaje_maestro": 34
+  "personaje_maestro": 34,
+  "peleadora": 35
  },
  "bg": {
   "file": "assets/ui/selector_fondo.webp",

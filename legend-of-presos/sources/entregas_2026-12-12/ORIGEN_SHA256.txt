@@ -1,0 +1,19 @@
+# Entrega del usuario 2026-12-12. Texto del usuario: "Esta es Valentina niebla ... me equivoqué de proyecto
+# este es otra versión anterior solo que ya mandé varios atlas". SHA-256 del ZIP tal como llegó:
+1b49c326891b882fe6bf2ec859452114c59a03b4f9f251d8e5ec1cd381c144bb  peleadora_atlas_maestro_1.zip
+#
+# Contenido (SHA-256 de cada archivo dentro del ZIP):
+d48e40247a7706c79d234e594bf08365dcfa4ade3aa5556d42732e41b9398552  peleadora_atlas_maestro.png   (4096 x 3427, RGBA, 219 cuadros)
+f671ddff213eaa91ea7cda5a602990321e6baecb01e243f99ab2f2f1b42af794  peleadora_atlas_maestro.json
+f671ddff213eaa91ea7cda5a602990321e6baecb01e243f99ab2f2f1b42af794  peleadora_atlas_maestro.jasso  (copia idéntica del .json)
+1d3c5bdf795fca6ece004f90a24e2b4358137fabd4661133ec1f47a31457ec10  LEEME_peleadora.txt
+#
+# Decisiones del usuario (2026-12-12, preguntas en el chat):
+#   - Proyecto: seguir en este (King).
+#   - "Que sean dos personajes": la Valentina Niebla que ya estaba (pelo negro, traje blanco, 81 cuadros) NO se toca.
+#     Esta mujer pelirroja (chamarra azul verdosa con emblema de ave, pantalón verde olivo) entra como personaje NUEVO.
+#     Sin nombre todavía: id interno `peleadora` (sale del JSON: "Atlas maestro — peleadora"), nombre PROVISIONAL.
+#   - "Usar todo tal cual": el atlas mezcla dos atuendos (camiseta + pantalón gris oscuro en caminar, correr, victoria
+#     y parte de los ataques). Se usa así; solo se evita mezclar atuendos dentro de un mismo clip.
+#
+# Lo integra tools/build_peleadora.py (lee este ZIP directamente; no hay copia extraída en el repo).
