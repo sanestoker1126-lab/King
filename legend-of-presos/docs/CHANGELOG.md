@@ -2,6 +2,81 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-12 (segunda entrega) — Golpes nuevos de El Aedillo, Gasu Harlequin, Omar Harfuch y La Tapia
+
+Entrega del usuario, sin texto: `Aabbc.zip`, `joven_kof_atlas_3.zip` y la imagen `49853.jpg`. Archivado con SHA-256 en `sources/entregas_2026-12-12b/` (detalle en su `ORIGEN_SHA256.txt`). Respuestas del usuario:
+- Las 4 hojas de `Aabbc.zip` (luchadora_calavera = La Tapia, peleador_vendas = El Aedillo, peleador_verde = Gasu Harlequin, peleador_chaqueta = Omar Harfuch): **"Cambiar sus golpes"**.
+- Los 34 cuadros sueltos nuevos de `joven_kof_atlas_3.zip`: **"Son de El Aedillo"**. Son el mismo dibujo que peleador_vendas; no se usan aparte.
+- La imagen muestra un personaje de uniforme naranja con la misma tabla de golpes: **"Lo mando después"**. Su arte no vino.
+
+### El Aedillo, Gasu Harlequin y Omar Harfuch
+Todo lo genera `python3 -I tools/integrar_aabbc_20261212.py` (`--check`, `--preview DIR`). Las tres hojas traen el mismo JSON, así que **los tres juegan igual**: los 10 golpes del JSON, con sus nombres y cuadros.
+- **Comandos.** La entrega no los trae; son los que ya usaban esas ranuras (TODO: VERIFICAR con el usuario).
+  - P = Puño ligero · K = Patada ligera · →+P = Puño fuerte · →+K = Patada fuerte.
+  - En el aire: P = Rodilla en aire (el JSON no trae puño en el aire) · K = Patada fuerte en aire.
+  - Especiales: ↓↘→+P = Proyectil de fuego · →↓↘+P = Ascendente de fuego (invencible al salir) · ↓↙←+K = Barrida.
+  - Súper: ↓↘→↓↘→+P = Impacto Final.
+- **Se quitaron sus especiales de antes.** Quedan, con sus comandos, en `_antes_2026_12_12` de cada char.json, para poder volver:
+  - El Aedillo: `embestida`, `rodillazo`, `patada_giratoria`, `super` y el oculto `contragolpe_ex`.
+  - Gasu: 6 especiales (entre ellos `especial_cartas`) y `super`.
+  - Omar: 5 especiales y `super`.
+  - El agarre de Gasu y Omar se queda (arte viejo).
+- **Siguen con el arte viejo:** caminar, correr, saltar, guardia, recibir golpe, mareo, K.O., victoria y agarre. Se ven dos estilos en el mismo personaje (el usuario lo aceptó).
+- **Sin ranura en el motor (no se usan):** C cerca (Gancho), 2A, 2B y CD.
+- **No viajan** el Proyectil de fuego ni el Impacto Final: no viene sprite de bola. Pegan donde está dibujado el fuego.
+- **Arreglos a la fuente:**
+  - Tamaño por cuadro normalizado: la cabeza medía de ×0.74 a ×1.33 de la de la guardia.
+  - Pivote medido por cuadro (pie de atrás, cabeza, aire o vuelo; el modo de cada cuadro está en `_src` de su clip).
+  - Omar: se quitó de su puño ligero el cuadro 21, que trae otro atuendo (TODO: VERIFICAR con el usuario).
+- **Hojas:** 6 PNG `<id>_aabbc_{golpes,especiales}.png`. El Aedillo 1220×1144 y 978×1208; Gasu 600×680 y 579×612; Omar 744×1015 y 680×552.
+- **Equilibrio** (`config.json › balance._docAabbc2026_12_12`).
+  - Con los valores de antes y los golpes nuevos ganaban 96.2 %, 1.4 % y 36.2 %.
+  - Valores nuevos: El Aedillo 2.197 → 1.13, Gasu 0.654 → 1.22, Omar 0.74 → 0.83. Medidos juntos: 50.5 %, 49.5 % y 49.5 % (ruido ±3.5 puntos).
+  - En el torneo completo (`balance_roster . 3 3`) la dispersión pasa de 11.8 a 11.7. No se recalibró a nadie más.
+- **Limitaciones medidas** (TODO: VERIFICAR jugando):
+  - El pie de apoyo se desliza entre cuadros en algunas patadas: hasta 70 px del atlas en la Patada fuerte de El Aedillo (detalle en el script).
+  - La CPU acierta poco con algunos golpes (16 peleas): barrida de Omar 13 de 264 (alcance 63 px contra 85 y 93 de los otros dos), ascendente de Gasu 31 de 773, patada aérea de Gasu 4 de 417.
+  - `data/hidden_particle_fx.json › el_aedillo` sigue apuntando a `contragolpe_ex`, que ya no existe. No hace nada; se dejó para poder volver.
+
+### La Tapia (id `calavera`)
+Todo lo genera `python3 -I tools/integrar_tapia_20261212.py` (`--check`, `--preview DIR`).
+- **Qué es la hoja.** `luchadora_calavera` (40 cuadros en filas de 12, 15 y 13) no nombra golpes: su JSON dice "Falta confirmar qué movimiento es cada fila". Es el MISMO contenido, cuadro por cuadro, que la hoja vieja `calavera_combo_sequences.png`, redibujado a más resolución. Esa hoja vieja dice de qué cuadros del atlas base sale cada tramo (`_sources`), así que cada cuadro nuevo tiene su cuadro viejo sin adivinar. La silueta lo confirma: coincidencia (IoU) de 0.74 a 0.92.
+- **Solo cambia el dibujo de 8 golpes:** Puño, Golpe fuerte, Puño Aéreo, Patada Aérea, Gancho Ascendente, Ánima Roja, Juicio de Huesos (súper) y Panteón Final (oculto). Nombres, comandos, tiempos, daños y cajas quedan igual.
+- **Siguen con el arte de antes** (la hoja nueva no los trae): Patada, Patada fuerte, Corte Sepulcral, Ánima Carmesí, Barrida Sísmica, agarres, caminar, saltar, recibir golpe, K.O. y victoria.
+- **Colocación.** Cada cuadro nuevo va encima de su cuadro viejo, con la escala y el desplazamiento de mayor coincidencia de silueta. Así sirven el mismo tamaño, pivote y cajas, y la simulación no cambia.
+- **Gancho:** el cuadro base 51 usa el 30 de la hoja, no el 12 (que coincide algo más): el 12 trae la máscara gris oscuro, distinta de todas las demás.
+- **Fondo blanco sin quitar.** La hoja trae blanco opaco encerrado por el dibujo: entre mechones de la coleta, entre coleta y cuello, entre brazo y cintura, entre lenguas de fuego. Se hicieron transparentes 36 zonas en 17 cuadros (4956 px de la hoja nueva).
+  - Criterio, medido zona por zona: blanco neutro (muchas veces 255,255,255 exacto), en un hueco entre partes del cuerpo, y transparente u oscuro en el dibujo viejo.
+  - Se dejaron la cara de calavera (blanca a propósito, con tinte) y los brillos de los efectos.
+  - TODO: VERIFICAR jugando: el centro blanco-lila del fuego de Panteón Final (cuadro 20) se dejó; los blancos alrededor del cuerpo en el último cuadro de Ánima Roja (cuadro 19) se quitaron.
+- **Panteón Final ya no flota.** Con la hoja vieja se veía unos 9 px del atlas arriba del piso.
+- **Defectos de la fuente que no se arreglan sin redibujar:**
+  - La cara cambia entre cuadros: calavera de azúcar con flores, calavera lisa, con cruz en la frente…
+  - Hay cuadros en pixel art y cuadros en pintura suave.
+  - El color del pantalón varía un poco.
+  - Los cuadros 2 y 13 traen hoyos transparentes en la cara; no se usan.
+- **Ya era así, no se cambió:** el Puño Aéreo usa en medio una pose de pie (cuadro base 19).
+- **Hoja:** `calavera_aabbc_hd.png`, 765×835 (23 cuadros de 153×167). Lo de antes queda en `_antes_2026_12_12.clips_de_moves`.
+
+### Comprobado
+- **Simulación de La Tapia idéntica:** 15 peleas cuadro a cuadro iguales al commit anterior (contra Tobi, El Fanta, Cadena, La Tapia y Regente, 3 semillas). `bosses_check`: TODO OK.
+- **Navegador:**
+  - `aabbc_browser.cjs` (los 3): todos los golpes salen. En consola solo los 2 avisos de memoria de siempre.
+  - `tapia_browser.cjs` (nuevo): los 8 golpes salen con su comando real. Daños iguales a los de antes: 11, 19, 0, 0, 25, 22, 53 y 67. Los dos 0 (golpes aéreos) también salen así en el commit anterior: en la prueba el salto no alcanza al rival. La hoja nueva carga (HTTP 200). Consola limpia.
+  - `menu_flow_browser`: en teléfono y en PC se llega a la pelea. El único 404 es `sw.js`, ya conocido.
+- **combo_audit:** 634/643, 0 referencias rotas; los 9 fallos son los de siempre.
+- **feel_audit:** multi-golpe 18/19, igual. Cadenas en MAX 93/97: las 6 nuevas combean; las 4 que fallan son de otros personajes y ya estaban.
+- **ai_stats** (`. 3 24`): 0 errores.
+- **`auditar_atlas --solo-usadas`:** 164 hojas y los mismos 23 avisos; las 7 hojas nuevas no salen. Además se revisaron sobre fondo claro, oscuro, magenta y verde.
+- **`--check`:** al día los 2 scripts nuevos y los 12 de siempre. Desactualizados que ya venían de antes (no se tocaron):
+  - integrar_entregas_20261106 (wasirris);
+  - build_frame_data (calavera, bigotes: cambiaría el `punch` de los dos, arranque 4 → 6);
+  - integrar_frames_20261115 (diego_cancha, wasirris);
+  - build_reacciones_prototipo;
+  - build_sofi_vestia_real (falso aviso de Pillow 13).
+- **Problema que ya existía:** en el torneo, Cadena gana 4 %, también en el commit anterior. No estaba documentado.
+- **No están en este repo** (no se corrieron): `tools/test_sim.js`, `tools/validate_data.py`, `tools/run_regression.sh`.
+
 ## 2026-12-12 — Peleadora (personaje nuevo, provisional)
 
 Entrega del usuario: `peleadora_atlas_maestro_1.zip`, con el texto "Esta es Valentina niebla … me equivoqué de proyecto, este es otra versión anterior". Se buscó otra versión más nueva del proyecto: no la hay (las otras ramas y repos son otros juegos, o versiones con otro motor y sin Valentina). Respuestas del usuario a las preguntas:

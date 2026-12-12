@@ -1,4 +1,4 @@
-# CONTINUAR AQUÍ — Legend of Presos (estado al 2026-11-15)
+# CONTINUAR AQUÍ — Legend of Presos (estado al 2026-12-12)
 
 Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs/PROJECT_STATUS.md`.
 
@@ -66,6 +66,13 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
 
 19. **Motor: la carrera no se anima (todos los personajes, sin cambiar).** En DASH el clip `run` no avanza (`engine/pg_sim.js`, rama `S.DASH` sin `advClip`): se ve solo su primer cuadro. Arreglo de una línea pendiente de aprobación porque toca la simulación.
 
+20. **Entrega Aabbc.zip (2026-12-12, segunda del día).** Archivada en `sources/entregas_2026-12-12b/` (ver su `ORIGEN_SHA256.txt`). Decisión del usuario: "Cambiar sus golpes".
+   - El Aedillo, Gasu Harlequin y Omar Harfuch: `python3 -I tools/integrar_aabbc_20261212.py` (`--check`). Los tres juegan igual (golpes del JSON). Sus especiales de antes están en `_antes_2026_12_12` de cada char.json. Equilibrio en `config.json › balance._docAabbc2026_12_12`. **No editar a mano** los clips/atlas `aabbc_*` ni sus moves.
+   - La Tapia: `python3 -I tools/integrar_tapia_20261212.py` (`--check`). Solo cambia el dibujo de 8 golpes (la simulación es idéntica). Las zonas de fondo blanco que se quitan están en `HUECOS` del script; los cuadros elegidos a mano, en `ELEGIR`.
+   - Pruebas: `node tools/qa_20261106/aabbc_browser.cjs http://127.0.0.1:8000 <prefijo>` y `node tools/qa_20261106/tapia_browser.cjs http://127.0.0.1:8000 <prefijo>`.
+   - Pendiente del usuario: los comandos de los 3 (la entrega no los trae; se usaron los que ya tenían esas ranuras), el cuadro 21 de Omar (otro atuendo, quitado) y el arte del personaje de uniforme naranja.
+   - Si después se recalibra el equilibrio de todos: Cadena gana 4 % en el torneo (ya pasaba antes de esta entrega).
+
 ## Cómo probar (herramientas de este repo)
 ```bash
 cd legend-of-presos
@@ -76,7 +83,7 @@ node tools/qa_20261106/arcade_bosses.cjs .             # campaña: jefe/sub-jefa
 python3 -I tools/build_frame_data.py --check           # tiempos de especiales al día
 python3 -I tools/integrar_frames_20261115.py --check   # entrega 2026-11-15 al día
 node tools/qa_20261106/feel_audit.cjs . all            # ventaja, multi-golpes, cadenas en MAX
-node tools/qa_20261106/combo_audit.cjs . all           # cadenas cancelInto (619/628 el 2026-12-12)
+node tools/qa_20261106/combo_audit.cjs . all           # cadenas cancelInto (634/643 el 2026-12-12, segunda entrega)
 node tools/qa_20261106/frames1115_browser.cjs http://127.0.0.1:8000 <prefijo_capturas>
 node tools/qa_20261106/touch_browser.cjs http://127.0.0.1:8000 <prefijo>       # controles táctiles con toques reales
 node tools/qa_20261106/menu_flow_browser.cjs http://127.0.0.1:8000 <prefijo>   # menú -> pelea en teléfono y PC
@@ -98,6 +105,10 @@ python3 -I tools/build_personaje_maestro.py --check     # Personaje maestro al d
 node tools/qa_20261106/maestro_browser.cjs http://127.0.0.1:8000 <prefijo>  # golpes, especiales y clips del Maestro
 python3 -I tools/build_peleadora.py --check              # Peleadora al día (con Pillow 13; con Pillow 12 da DESACTUALIZADO, ver CHANGELOG)
 node tools/qa_20261106/peleadora_browser.cjs http://127.0.0.1:8000 <prefijo>  # golpes, especiales y clips de la Peleadora
+python3 -I tools/integrar_aabbc_20261212.py --check     # El Aedillo, Gasu y Omar (Aabbc.zip) al día
+python3 -I tools/integrar_tapia_20261212.py --check     # La Tapia (Aabbc.zip) al día
+node tools/qa_20261106/aabbc_browser.cjs http://127.0.0.1:8000 <prefijo>    # golpes nuevos de los 3
+node tools/qa_20261106/tapia_browser.cjs http://127.0.0.1:8000 <prefijo>    # los 8 golpes redibujados de La Tapia
 node tools/qa_20261106/selector_perf.cjs http://127.0.0.1:8000   # MB al abrir la selección y fluidez del carrusel
 node tools/qa_20261106/ai_stats.cjs . 3 24                                     # qué hace la CPU (especiales, combos, súpers)
 node tools/qa_20261106/bosses_check.cjs <copia_anterior> .   # determinismo + mods por integrante

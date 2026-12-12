@@ -1,0 +1,82 @@
+# Entrega del usuario 2026-12-12 (segunda del día): 2 ZIP y una imagen, sin texto.
+# SHA-256 de cada archivo tal como llegó:
+0836c4eb017dce22b447922e03d6c196967b02543e60cbf7a00937bdc8667f89  joven_kof_atlas_3.zip   (NO se archivó completo, ver abajo)
+e72a746ae50cb53d14d2600296b6ac03dd7fc659f4f1229b0512b3dcd76b16d9  Aabbc.zip
+2c32548d9be2d8a51dc968c9feac2718c74239ec65eb009ce6f07d01353195f8  lamina_49853.jpg   (llegó como "49853.jpg")
+#
+# Archivado aquí:
+#   Aabbc.zip completo. 4 hojas (celda 336x300, pies en y=285) con su JSON:
+#     luchadora_calavera  -> La Tapia (`calavera`): 40 cuadros en 3 filas; su JSON dice que falta confirmar qué
+#                            movimiento es cada fila.
+#     peleador_vendas     -> El Aedillo (`el_aedillo`)
+#     peleador_verde      -> Gasu Harlequin (`gasu_harlequin`)
+#     peleador_chaqueta   -> Omar Harfuch (`luchador_v2`)
+#     Los tres JSON de "peleador_*" son idénticos salvo el nombre y la hoja: los mismos 17 movimientos, los mismos
+#     34 cuadros y los mismos impactos.
+#     Qué personaje es cada hoja lo dedujo el asistente comparando con el arte actual (mismo diseño, ropa y colores).
+#     El usuario lo confirmó al elegir "Cambiar sus golpes" en la pregunta que nombraba a los cuatro.
+#   joven_kof_atlas_3__frames_nuevos.zip: SOLO los 34 cuadros sueltos nuevos (frame_13 ... frame_67), copiados
+#     byte a byte, sin recomprimir. Los otros 232 archivos de joven_kof_atlas_3.zip son idénticos, byte a byte, a
+#     sources/entregas_2026-12-03/joven_kof_atlas.zip; no falta ni cambió ninguno. Los 34 cuadros son el mismo
+#     dibujo que la hoja peleador_vendas (misma caja y mismos colores; solo cambia la suavidad del borde, alfa hasta
+#     64/255). El usuario dijo: "Son de El Aedillo".
+#   lamina_49853.jpg: imagen de referencia del usuario. Muestra la misma tabla de 34 cuadros y golpes con un
+#     personaje de uniforme naranja; ese arte NO vino en los ZIP. El usuario dijo: "Lo mando después".
+#     En la lámina los golpes de pie empiezan y terminan en el cuadro 16; en los JSON, en el 18 (guardia de pie),
+#     y el 16 es la guardia agachada.
+#
+# Decisión del usuario (2026-12-12): "Cambiar sus golpes". Los golpes de los 4 pasan al arte nuevo, con los golpes
+# del JSON. Caminar, recibir golpe, K.O. y victoria siguen con el arte viejo.
+#
+# Lo integran (leen el ZIP sin extraerlo y comprueban su SHA-256; `--check` para verificar):
+#   tools/integrar_aabbc_20261212.py  -> El Aedillo, Gasu Harlequin y Omar Harfuch (golpes nuevos del JSON).
+#   tools/integrar_tapia_20261212.py  -> La Tapia: la hoja luchadora_calavera NO nombra golpes (su JSON dice "Falta
+#                                        confirmar qué movimiento es cada fila"); es el mismo contenido, cuadro por cuadro,
+#                                        que la hoja vieja calavera_combo_sequences.png, así que solo cambia el dibujo de
+#                                        8 golpes que ya tenía. Quita el fondo blanco que la hoja no recortó.
+#
+# SHA-256 de cada miembro:
+# Aabbc.zip
+#   7cfc46b81526ea613ab8a7f07bc06bab7156772e9836ededb00f89047a08ceaf  luchadora_calavera_atlas_animaciones.json
+#   6b1ddcfda85f1d19ef9e3e3256b88be8b6142c63bea945f46367e2a31a28bda5  luchadora_calavera_spritesheet_animaciones.png
+#   563ef9c2f5c326b3e851b658de710c3246bc4857d8646d65bdea5f0c58ab657a  peleador_chaqueta_atlas_animaciones.json
+#   406cded8723d546bf60f587a55000fe4df66eb99c7c5d61d8b11c98d315b895c  peleador_chaqueta_spritesheet_animaciones.png
+#   727319718843dfb7668c8735581b117263dc721b2cb408a58ed835a8b378cbcd  peleador_vendas_atlas_animaciones.json
+#   42ff1af8748d38da9a5c9d2980d39c2e0e71bc7a5d707cbba7701d858034aeff  peleador_vendas_spritesheet_animaciones.png
+#   ac51e91df3cc467a7ed4c075946e44b462431586640e6ed80bf1b946b92519d1  peleador_verde_atlas_animaciones.json
+#   1ac0c6a466eb196f1f42a8ab70c8d10003639db08b964400fab03322e49d146e  peleador_verde_spritesheet_animaciones.png
+# joven_kof_atlas_3__frames_nuevos.zip  (551d08872fc30e9cea260848051f2ed9976111bb68f1c5f7e2bea7769b1fd72f)
+#   e61fd9047d59a29acdef5db3063e9a17690d521fc428198d30d050b04f6b7e2a  frame_13.png
+#   b99aa14eea008fb076e0d387bbce94ff177c43a8e3021beeecc7e498ed93689d  frame_16.png
+#   4f487cfa3176eed40cc1eebc69c0939ccb58ff27d2aa77bf885a103caf22490e  frame_18.png
+#   c2c9fba80ffd7b0729bf179cf3d69551804bd06c7883dd5adc14d3e488809d11  frame_20.png
+#   f3180c2924a2fb1a6a4643e96e4453707e0106dc90743b498a4d85f62b9cfcfe  frame_21.png
+#   a2d04582cc3bbc5b739976d1ff2861b99c3a86b9136e308b4affeee56c2dd344  frame_22.png
+#   742874260d31be65f837a9a6467361267979a2dd08cd8e38768fb3358ea48b58  frame_23.png
+#   248186f3b8c7942478b262f353dc1d676c772171c5764ad52cb8b23cd78311cd  frame_24.png
+#   5eda541f5cfd3386cd23784d160599fe46b4e7a1250eb55520c9b5b816eaf316  frame_25.png
+#   069b7a1fed8969bc9ef673b4b81d436387a7aa1cb0d8470cbaf05181e8d477e9  frame_26.png
+#   24d048b7a707c72dcfdee6d9f8abf963291697f46be6da5482e5ea5bd5c71368  frame_27.png
+#   5e76705c132739f2e4d81c37f911c5826526ddf3d18aa48b3f556b27e358d9bf  frame_28.png
+#   cf5ccc137d700f4a08929ae84a3e4924e5313ab554632053792e57f41db492f6  frame_29.png
+#   aa747e29c8638e64750bc61375619a9ac5eeae8d6ffa5eb3d17b28335bdcf4f9  frame_30.png
+#   66ba2284b91eed08062ad562b00597eff9b8aa9fd1f3a31af78f4f02b321367a  frame_31.png
+#   a3714f186de8de2d70f7f8c8c1d757da0ece8b77b20456cf9e771d7dd36ec5fd  frame_40.png
+#   48c66546e0c41a2f8d3acc12034f49400e818b920f069417d3d0420779f70051  frame_41.png
+#   51c86e60f1ce65b7042938b83cb7af0b0374ba25825b27b03c69403838e47067  frame_42.png
+#   f9f1c5a3b0c63ff6141817c52790e6cf527262190e2e5372019fb07b5d8ca72a  frame_44.png
+#   ad17d3f6d95fd8f374500ea65e8d983dd1715951c2a44a7d66cc339776774baa  frame_45.png
+#   7533ee7600e0c80eac420c00385b29a976092367d15f3aeb25f04cd3d7d1fe3b  frame_46.png
+#   714f2c2f7a6660f7f7198a6340f10c739c87fdb3cb7d11093fa3861939893527  frame_47.png
+#   0246ae166ce771bd6d229e5a892e8d240406b2e34d5fe5682c8c64cc2f513609  frame_56.png
+#   be6d32c5a11b114595e4c06fcd0c442b7ebfce2ba0c0cddeddd0665c3e997b56  frame_57.png
+#   8744afbf28c468ee2d4167e1db283873b5760012a37747c25922db0dcb1d9a25  frame_58.png
+#   12be48c226caea5d991897ff4f2ba5284ea6f3c9cc5f07bc49588ff38d6c65c5  frame_59.png
+#   86ae91f5df1580d45648ad0e6a225a6ac06004f5f2c432c0119ac42193330a70  frame_60.png
+#   660d97e3cbea8995583d3a7a557474292292e3258b2a38403b59b0052b0046f6  frame_61.png
+#   2dda654150a767555ee21db393a6f0b3f9cdbfc013a2d507497e15ecd9105529  frame_62.png
+#   b739d2f33cdb13de086b54351ef5a2f185fd0348784a670f26d89bef9df5918d  frame_63.png
+#   99c4e5d89cabf78d5232938788684ecd00e49092f9017176f3f1dc165564c35a  frame_64.png
+#   39e1203e94c3ee5d18611f4c323e3cb66d6122f1327ac4c4f70aaf180a664c3e  frame_65.png
+#   54d1d84f91823e04b696050a314fd285f8b8e9241cff74f726dfc1aebfcb3f32  frame_66.png
+#   1fdf74fdf13b2f791dc4d17965c2f1351a3991b29b0eb4c934c762ae241f16ea  frame_67.png

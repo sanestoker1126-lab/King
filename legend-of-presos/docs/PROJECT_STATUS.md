@@ -8,6 +8,14 @@
 - Wasirris: K.O., mareo y victoria con arte nuevo. Cachorro (antes "Personaje 08"): K.O. y victoria con arte nuevo.
 - Jugabilidad intacta: las peleas CPU contra CPU con semilla fija dan el mismo resultado cuadro a cuadro que antes de esta entrega (`tools/qa_20261106/determinism.cjs`).
 
+## Al 2026-12-12 (segunda entrega: Aabbc.zip)
+- **El Aedillo, Gasu Harlequin y Omar Harfuch**: sus golpes pasan al arte nuevo y los tres juegan igual (10 golpes del JSON de la entrega: 3 especiales y súper "Impacto Final"). Sus especiales de antes se quitaron; quedan en `_antes_2026_12_12` para volver. Caminar, recibir golpe, K.O., victoria y agarre siguen con el arte viejo. Equilibrio recalibrado: 1.13 / 1.22 / 0.83 → 50 %. Script: `tools/integrar_aabbc_20261212.py`.
+- **La Tapia**: 8 golpes con dibujo nuevo, en alta resolución. La simulación no cambia (comprobado cuadro a cuadro). Se quitó el fondo blanco que la hoja traía sin recortar, y Panteón Final ya no flota. Script: `tools/integrar_tapia_20261212.py`.
+- Comprobado: navegador (los 4, consola sin errores), combos 634/643, determinismo, `--check` y hojas sobre 4 fondos (ver CHANGELOG).
+- Pendiente del usuario: confirmar los comandos de los 3 (la entrega no los trae), el cuadro 21 de Omar (otro atuendo, quitado) y el arte del personaje de uniforme naranja ("Lo mando después").
+- Problema que ya existía: Cadena gana solo 4 % en el torneo de la CPU.
+- El roster sigue con 38 entradas.
+
 ## Al 2026-12-12 (Peleadora)
 - **Peleadora** (`peleadora`): personaje nuevo PROVISIONAL. El usuario la mandó como "Valentina Niebla" y decidió que sean dos personajes; la Valentina Niebla de antes no cambia. 24 clips, 5 especiales + 1 súper, sin proyectil. Mezcla dos atuendos (pedido del usuario). Equilibrio 1.16 → 50 %. Script: `tools/build_peleadora.py`. **Falta nombre definitivo del usuario.**
 - Comprobado: navegador con consola limpia (12 golpes con su comando real, caminar, correr, agacharse, recibir, mareo, K.O. y victoria), combos 619/628 (los 9 fallos ya estaban antes de la Peleadora: 5 viejos + 4 del personaje maestro), feel_audit igual al diseño, determinismo y `--check` (ver CHANGELOG).
