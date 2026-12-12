@@ -8,6 +8,12 @@
 - Wasirris: K.O., mareo y victoria con arte nuevo. Cachorro (antes "Personaje 08"): K.O. y victoria con arte nuevo.
 - Jugabilidad intacta: las peleas CPU contra CPU con semilla fija dan el mismo resultado cuadro a cuadro que antes de esta entrega (`tools/qa_20261106/determinism.cjs`).
 
+## Al 2026-12-12 (Semillas + Personaje maestro)
+- **Semillas** tiene 3 clips nuevos (dizzy, ko_fall, victory_pose) generados de la entrega `semillas_animaciones_1.zip`. Script: `tools/integrar_semillas_20261211.py`.
+- **Personaje maestro** (`personaje_maestro`): nuevo personaje PROVISIONAL, nombre visible "Personaje nuevo". Atlas limpiado con 5 reglas (aura fade, manchas negras, piezas flotantes, ráfagas de puño, fallback de hitbox). 23 clips, 4 especiales + 1 súper, proyectil. Balance 1.08 → 50 %. Script: `tools/build_personaje_maestro.py`. Defectos visuales conocidos documentados en el CHANGELOG. **Falta nombre definitivo del usuario.**
+- Nota: `build_sofi_vestia_real --check` reporta DESACTUALIZADO solo por diferencias en Pillow 13 (premultiplicación LANCZOS); el char.json y los FX son idénticos. No es una regresión de esta entrega.
+- 33 personajes en el roster (32 anteriores + personaje_maestro). Todos jugables; personaje_maestro y joven_kof tienen sello PROVISIONAL.
+
 ## Al 2026-12-03 (Joven elegante)
 - Personaje nuevo `joven_kof`, nombre PROVISIONAL "Joven elegante" (sale del JSON de la entrega). Se puede elegir (sello PROVISIONAL en la selección); nunca sale como rival automático. Lo genera `tools/build_joven_kof.py`.
 - Usa 21 de las 31 animaciones de la entrega. Las otras 10 no tienen lugar en el motor: caminar atrás, backdash, agacharse y agachado quieto, guardia de pie, recibir golpe agachado, puño bajo, intro, burla y derrota. El motor usa un solo clip para caminar adelante y atrás y otro para agacharse y cubrirse, y no tiene golpes normales agachado.

@@ -68,6 +68,21 @@
       },
       "source": "Reempaquetado determinista desde clips de combate existentes; rivales y FX separados.",
       "anchorsFile": "semillas_combo_sequences_anchors.json"
+    },
+    "poses_extra": {
+      "file": "semillas_poses_extra.png",
+      "columns": 8,
+      "rows": 3,
+      "cell": {
+        "w": 130,
+        "h": 130
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "sha256": "d353948371b61aa24c820ca80e0dfd54b3bed27f01992be8bcc61a74651c3931",
+      "source": "tools/integrar_semillas_20261211.py: entrega sources/entregas_2026-12-11/semillas_animaciones_1.zip (celdas 640) reescalada x0.20312 = alto del idle del atlas base (106 px) / 520 px; pie medido en y=600/640. Arte GENERATIVO con revisión artística pendiente (ver manifest.json de la entrega)."
     }
   },
   "_hitbox_status": "TODO_VERIFICAR — clips/estados MEDIDOS del manifest de referencia; hitboxes, daño y timings son DISEÑO inicial (ajustar jugando en Android).",
@@ -286,12 +301,29 @@
       ]
     },
     "victory_pose": {
-      "atlas": "base",
+      "atlas": "poses_extra",
       "fps": 8,
       "loop": false,
       "frames": [
-        45
-      ]
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "_entrega": "2026-12-11",
+      "_doc": "Entrega 2026-12-11. 0: Inicia erguido con los puños bajos y el pecho firme. 1: Lleva un puño al pecho para comenzar la celebración. 2: Abre una mano hacia el frente en un gesto desafiante y confiado. 3: Extiende el brazo al frente y completa el gesto con el puño contrario cerrado. 4: Recoge el brazo y vuelve a una postura orgullosa de celebración. 5: Sube el puño a la altura del hombro en un bombeo corto. 6: Alza el puño por encima de la cabeza en el remate de victoria. 7: Baja los brazos y cierra firme, mirando hacia la derecha.",
+      "_prev": {
+        "atlas": "base",
+        "fps": 8,
+        "loop": false,
+        "frames": [
+          45
+        ]
+      }
     },
     "hurt": {
       "atlas": "base",
@@ -470,6 +502,41 @@
           ]
         }
       ]
+    },
+    "dizzy": {
+      "atlas": "poses_extra",
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "_entrega": "2026-12-11",
+      "_doc": "Entrega 2026-12-11. 0: Se encorva con la cabeza y los hombros vencidos, ambos brazos flojos. 1: Se tambalea hacia atrás con el pecho arriba y una mano levantada sin control. 2: Se inclina hacia delante y extiende un brazo buscando equilibrio. 3: Corrige el balance con la cabeza ladeada y la mano abierta al frente. 4: Vuelve casi erguido, con los brazos sueltos y mirada perdida. 5: Oscila al lado contrario con un brazo doblado y la muñeca caída. 6: Las rodillas ceden; se agacha con el torso pesado y los brazos colgando. 7: Recupera parcialmente la vertical con la cabeza inclinada y una mano floja."
+    },
+    "ko_fall": {
+      "atlas": "poses_extra",
+      "fps": 10,
+      "loop": false,
+      "hold": true,
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "_entrega": "2026-12-11",
+      "_doc": "Entrega 2026-12-11. 0: Recibe el impacto y arquea el torso hacia atrás con los brazos abiertos. 1: Pierde el equilibrio, dobla las rodillas y se inclina hacia delante. 2: Se pliega hacia el suelo, extendiendo las manos para amortiguar la caída. 3: Cae sobre las rodillas y apoya una mano en el suelo. 4: Vuelca de espaldas hacia un costado, con una pierna aún levantada. 5: Aterriza sentado de lado y lleva una mano al pecho. 6: Se desploma sobre la cadera y el hombro, con las piernas recogidas. 7: Permanece tendido de lado en la pose final estable de K.O."
     }
   },
   "inputs": {
@@ -1167,8 +1234,8 @@
         "t": 107
       },
       "victory_pose": {
-        "l": 35,
-        "r": 36,
+        "l": 42,
+        "r": 42,
         "t": 110
       }
     }

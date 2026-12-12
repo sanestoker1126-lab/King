@@ -1,0 +1,19 @@
+# Entrega del usuario 2026-12-11: 5 ZIP sin texto. SHA-256 de cada ZIP tal como llegó:
+ea742ff61674a561a4d2cb84fd06b448ff04e4787d654a62b9bfc93b76b39552  semillas_animaciones_1.zip
+033da5e95b3b279e888d5b0edca61a0f30df4408723c00ba21bba8219a719d99  atlas_maestro_personaje.zip
+33fa08d7ef0b86a3bead54bd27c0f1d336a8596a49de5317b668e7cfd06f7678  diego_cancha_entrega_2.zip
+af6bd5d374b3e8105bb51fa267d05053fc065dfb036402e6ee7c5a6708b02106  joven_kof_atlas.zip
+4243997f7afdee0f04c25b8db9eb996b3cc9f75fcf36e081e84e3294456a63c2  villano_sprites_uniforme.zip
+#
+# Archivado aquí solo lo NUEVO:
+#   semillas_animaciones_1.zip    -> mareo, K.O. y victoria de Semillas (tools/integrar_semillas_20261211.py)
+#   atlas_maestro_personaje.zip   -> personaje nuevo sin nombre, `personaje_maestro` (tools/build_personaje_maestro.py).
+#                                    El usuario confirmó el 2026-12-11 que es un personaje NUEVO; aún no tiene nombre.
+#   diego_cancha_entrega_2__REVISION.png (f9fe6520399e371dbc2949693bdda1040361a765ec1ed5308e1a1124bbe399d1): lo único
+#                                    distinto del ZIP de Diego; es una hoja de revisión, no arte del juego.
+#
+# NO se archivó otra vez (ya estaba, byte a byte):
+#   diego_cancha_entrega_2.zip: dizzy, ko_fall, victory_pose y manifest.json idénticos a sources/entregas_2026-11-15/diego_cancha/
+#                               (ya integrados desde el 2026-11-15).
+#   joven_kof_atlas.zip:        sus 235 archivos son idénticos a los de los dos ZIP de sources/entregas_2026-12-03/.
+#   villano_sprites_uniforme.zip: mismo SHA-256 que sources/entregas_2026-12-02/villano_sprites_uniforme.zip.

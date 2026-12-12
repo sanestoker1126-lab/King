@@ -2,6 +2,70 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-12 — Semillas (poses extra) + Personaje maestro (nuevo, provisional)
+
+### ZIPs recibidos (2026-12-11)
+5 ZIPs; 3 eran duplicados exactos de entregas anteriores y no se reprocesaron:
+- `villano_sprites_uniforme.zip` → byte-identical al zip de Don Garravas (ya integrado).
+- `joven_kof_atlas.zip` → byte-identical a la entrega del 2026-12-03 (ya integrado).
+- `diego_cancha_entrega_2.zip` → mismo contenido que el del 2026-11-15; solo trae una imagen `REVISION.png` nueva, archivada en `sources/entregas_2026-12-11/`.
+
+### Semillas — poses extra (animaciones nuevas)
+ZIP `semillas_animaciones_1.zip` (archivado con SHA-256). Script: `python3 -I tools/integrar_semillas_20261211.py` (`--check`).
+- 3 clips nuevos: `dizzy` (8 cuadros, loop), `ko_fall` (8 cuadros, hold), `victory_pose` (8 cuadros, loop).
+- Hoja nueva `assets/combat/semillas/semillas_poses_extra.png` (8×3 celdas); `semillas.char.json` actualizado.
+- Clips anteriores (idle, walk, crouch_guard, damage_fall, run, etc.) sin cambio.
+
+### Personaje maestro (nuevo, provisional)
+ZIP `atlas_maestro_personaje.zip` (archivado con SHA-256). Script: `python3 -I tools/build_personaje_maestro.py` (`--check`).
+Id interno: `personaje_maestro`. Nombre visible: **"Personaje nuevo" — PROVISIONAL** (el usuario no ha dado nombre definitivo).
+
+**Limpieza del atlas** (el PNG venía con colores de relleno del fondo):
+- `desvanecer_cortes`: fade suave en el borde de cada celda, radio 24 px; protege el cuerpo (componente oscura más grande); la aura (píxeles brillantes o muy azules fuera del cuerpo) se desvanece por distancia (smoothstep).
+- `restos_oscuros`: elimina manchas negras sólidas (≥150 px, max-RGB ≤6, borde ≥20 % vacío) + 2 px de orla oscura. Corrigió los frames 196, 202 y 203.
+- `PEGADO`: piezas flotantes de un frame que tocan el borde de otro frame se reasignan al frame correcto (umbral 20 px de contacto). Devolvió los tops del aura del súper que aparecían bajo la fila de embestidas.
+- `DESTELLO`: ráfagas de puño que cruzaban la cuadrícula se recortan a 60 px del borde izquierdo, fuera del cuerpo, y se mueven al frame anterior. Corrigió los pares 210→211, 211→212, 212→213 y 202→203.
+- `PROT_MIN`: si una pose sobresale menos de 2 % del idle, la hitbox se mide por la franja frontal (fallback). Corrigió rush frames 4 y super frame 7.
+- `FADE = 24`: banda de cross-fade del proyectil ensanchada de 8 a 24 px; borde más suave.
+
+**Clips** (23 clips, 25 cuadros aprox. de los que se tenían):
+- Normales: idle, walk, crouch_guard, damage_fall, down, recovery_pose, hurt, dizzy, ko_fall, victory_pose, front_grab (agarre).
+- Normales de combate: atk_punch, atk_kick, atk_heavy_punch, atk_heavy_kick, j_kick, atk_barrida.
+- Especiales: atk_bola_energia (proyectil), atk_gancho_energia (antiaéreo), atk_embestida_energia (embestida), atk_rush (4 hits consecutivos).
+- Súper: atk_super.
+
+**Comandos** (PROVISIONAL — se eligieron por analogía con el elenco; TODO: VERIFICAR jugando):
+- P = Puño · K = Patada · →+P = Puño fuerte · →+K = Patada fuerte · K aire = Patada aérea.
+- Agarre: Guardia+P de cerca.
+- ↓↘→+P = Bola de energía (proyectil) · →↓↘+P = Gancho de energía (antiaéreo) · ↓↘→+K = Embestida de energía · ↓↓+K = Barrida.
+- ↓↘→↓↘→+P = Súper energía (barra llena).
+
+**Daños verificados en navegador** (todos los golpes probados con `maestro_browser.cjs`):
+puño 13, patada 17, puño fuerte 21, patada fuerte 23, patada aérea 15, bola 21, súper 57, agarre 31, barrida 19, gancho 27, embestida 23.
+
+**Hitboxes medidas del sprite**:
+punch {47, −133, 34, 26} · kick {47, −100, 26, 31} · heavy_punch {47, −131, 34, 30} · heavy_kick {47, −130, 35, 34} · j_kick {47, −87, 29, 52} · agarre hold 70 · bola 46×64, spawn +127/−103 · gancho {−4, −177, 61, 125} · embestida {5, −123, 53, 66} · barrida {47, −29, 27, 25} · súper {5, −148, 70, 95}.
+
+**Equilibrio**: m=1.0 → 41 %, m=1.08 → 50.2 % (torneo CPU nv.3, 3 semillas, 204 peleas). Se eligió 1.08. Detalle en `config.json › balance._docMaestro2026_12_11`.
+
+**Combo audit**: 23/27 (27 cadenas del Personaje maestro; las 4 que fallan son normal→bola_energia, porque la bola arranca en el frame 6 con startup 12, dos frames más que el Joven. No es un error: es fiel al arte). Roster completo 591/600; los 9 fallos restantes ya existían.
+
+**Nota Pillow 13**: `build_sofi_vestia_real --check` reporta DESACTUALIZADO (8999 px difieren) en este entorno (Pillow 13.0.0). Bajo Pillow 12.0.0 el mismo check da "al día". La causa es el modo de premultiplicación de LANCZOS en Pillow 13. Vestía no se regeneró: su char.json, FX y fx_library son idénticos. Este entorno también puede causar falsos DESACTUALIZADO en otros generadores que usan LANCZOS; verificar con la venv de Pillow 12 si hay dudas.
+
+**Defectos conocidos** (visuales, TODO: VERIFICAR jugando):
+- Halos gris/marrón alrededor de brazos, puños y gorra en algunos frames.
+- Flecos rojo/amarillo en los frames de carrera.
+- Huecos en el aura donde estaban los bloques azules del fondo.
+- Piezas de resplandor sueltas frente a las manos en frames 184/185.
+- El aura del súper sigue siendo rectangular (como dibujada), con bordes suaves.
+- Banda translúcida al spawnar la bola (1–2 ticks aceptados).
+- Frames, orden e índices de golpe elegidos a ojo (TODO: VERIFICAR).
+- `hitAnim` reutiliza `azul_explosion`.
+- Filas sin uso en el atlas (no se eliminan porque no estorban).
+- Nombre, ficha e historia PROVISIONALES.
+
+**Comprobado**: consola limpia (solo aviso de memoria de combates anteriores), todos los golpes en el navegador, dizzy/KO/victoria del Maestro y de Semillas. `--check` al día: build_personaje_maestro, integrar_semillas_20261211, build_fichas, build_joven_kof, build_garravas_final, build_personaje_complementario, sofi_vestia_carga, limpiar_atlas_cachorro, limpiar_lineas_atlas.
+
 ## 2026-12-03 — Joven elegante (personaje nuevo, provisional)
 
 Pedido del usuario: "También íntegras a este otro personaje" (ZIP `joven_kof_atlas_2.zip` y `joven_kof_atlas.zip`, 2026-12-03). Id nuevo `joven_kof`. El nombre visible **"Joven elegante" es PROVISIONAL**: sale del JSON de la entrega (`"character": "Joven elegante (KOF style)"`). Igual que El Gordo Tacos, se puede elegir (sello PROVISIONAL en la selección) y nunca sale como rival automático.

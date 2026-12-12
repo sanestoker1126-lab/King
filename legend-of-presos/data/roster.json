@@ -557,6 +557,22 @@
         "alias": null,
         "src": "sin expediente (personaje nuevo)"
       }
+    },
+    {
+      "id": "personaje_maestro",
+      "name": "Personaje nuevo",
+      "dir": "assets/combat/personaje_maestro/",
+      "char": "personaje_maestro.char.json",
+      "status": "playable",
+      "provisional": true,
+      "origen": "ZIP del usuario atlas_maestro_personaje.zip (sources/entregas_2026-12-11/); hojas y char.json de tools/build_personaje_maestro.py",
+      "notes": "Personaje NUEVO (2026-12-11), PROVISIONAL y SIN NOMBRE: el usuario confirmó que es nuevo pero no le dio nombre; falta nombre, ficha y lugar en la historia (TODO: VERIFICAR con el usuario). Se puede elegir; no sale como rival automático. Animaciones armadas a ojo; frame-data y daños = DISEÑO. GENERADO por tools/build_personaje_maestro.py: no editar a mano.",
+      "perfil": {
+        "reo": null,
+        "celda": null,
+        "alias": null,
+        "src": "sin expediente (personaje nuevo)"
+      }
     }
   ],
   "_resueltos": {

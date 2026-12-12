@@ -57,6 +57,10 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
 
 15. **Joven elegante, personaje nuevo PROVISIONAL (2026-12-03).** `joven_kof`, de los ZIP del usuario `joven_kof_atlas_2.zip` (atlas + JSON con nombres de animación) y `joven_kof_atlas.zip` (cuadros sueltos), archivados en `sources/entregas_2026-12-03/`. Todo lo genera `python3 -I tools/build_joven_kof.py` (`--check`): hojas, char.json, bola (proyectil), entrada del roster y lista offline. No editar a mano lo generado. El nombre "Joven elegante" sale del JSON de la entrega. Pendiente del usuario: nombre definitivo, ficha e historia, y si entra a la campaña. Para renombrarlo: `NAME` en el script (y, si cambia el id, `CID`). Después de correrlo: `python3 -I tools/build_fichas.py`.
 
+16. **Semillas, poses extra (2026-12-12).** Dizzy, KO y victoria con arte real de la entrega `semillas_animaciones_1.zip`. Todo lo genera `python3 -I tools/integrar_semillas_20261211.py` (`--check`). Hoja `assets/combat/semillas/semillas_poses_extra.png`; `semillas.char.json` actualizado. Clips anteriores sin cambio.
+
+17. **Personaje maestro (2026-12-12, PROVISIONAL).** Id `personaje_maestro`, nombre visible "Personaje nuevo" (**pendiente del usuario: nombre definitivo**). Atlas limpiado con 5 reglas (aura fade, manchas negras, piezas flotantes, ráfagas de puño cruzadas, hitbox fallback). Todo lo genera `python3 -I tools/build_personaje_maestro.py` (`--check`). Equilibrio 1.08 → 50 % (ver `config.json › balance._docMaestro2026_12_11`). Después de correrlo: `python3 -I tools/build_fichas.py`. Pendiente del usuario: nombre definitivo, ficha e historia, y si entra a la campaña. Defectos visuales conocidos en el CHANGELOG. **No editar a mano** lo generado en `assets/combat/personaje_maestro/`.
+
 ## Cómo probar (herramientas de este repo)
 ```bash
 cd legend-of-presos
@@ -84,6 +88,9 @@ python3 -I tools/build_fichas.py --check                # hoja de fichas y fondo
 python3 -I tools/build_garravas_final.py --check        # Don Garravas (jefe final) al día
 python3 -I tools/build_joven_kof.py --check             # Joven elegante (personaje nuevo) al día
 python3 -I tools/build_personaje_complementario.py --check   # El Gordo Tacos al día
+python3 -I tools/integrar_semillas_20261211.py --check  # Semillas poses extra al día
+python3 -I tools/build_personaje_maestro.py --check     # Personaje maestro al día
+node tools/qa_20261106/maestro_browser.cjs http://127.0.0.1:8000 <prefijo>  # golpes, especiales y clips del Maestro
 node tools/qa_20261106/selector_perf.cjs http://127.0.0.1:8000   # MB al abrir la selección y fluidez del carrusel
 node tools/qa_20261106/ai_stats.cjs . 3 24                                     # qué hace la CPU (especiales, combos, súpers)
 node tools/qa_20261106/bosses_check.cjs <copia_anterior> .   # determinismo + mods por integrante
