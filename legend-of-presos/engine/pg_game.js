@@ -31,7 +31,7 @@
 
   async function init(){
     var app = new PIXI.Application();
-    await app.init({ background:"#0f0b16", resizeTo:window, antialias:false, roundPixels:true });
+    await app.init({ background:"#0a0909", resizeTo:window, antialias:false, roundPixels:true });
     document.getElementById("game").appendChild(app.canvas);
     G.app = app;
 

@@ -2,7 +2,8 @@
 """Personaje NUEVO del ZIP ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO (entrega del usuario 2026-11-13). Idempotente.
 Uso (desde legend-of-presos/):  python3 -I tools/build_personaje_complementario.py [--check]
 
-El usuario confirmó que es un personaje nuevo pero NO dio su nombre: entra como PROVISIONAL (`provisional: true` en el
+NOMBRE: Brome (lo dio el usuario el 2026-12-12; id `brome`, antes `personaje_complementario`, que queda como alias).
+Historial: el 2026-11-13 entró como PROVISIONAL porque faltaba el nombre (`provisional: true` en el
 roster: se puede elegir, pero no sale como rival automático) con nombre de relleno. TODO: VERIFICAR nombre, ficha y lugar
 en la historia con el usuario.
 
@@ -27,8 +28,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 SRC_ZIP = os.path.join(ROOT, "sources/entregas_2026-11-13/ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO.zip")
 SRC_SHA = "1c56b85dca4bf99f7f8ba9473c560506a735a9f6109b49654e50bacc71b460c5"
 PRE = "ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO/"
-CID = "personaje_complementario"
-NAME = "Nuevo (sin nombre)"
+CID = "brome"
+OLD_IDS = ["personaje_complementario"]   # id anterior (2026-11-13): se borra del roster y queda como alias
+NAME = "Brome"
 TOOL = "tools/build_personaje_complementario.py"
 C, COLS, THR, TARGET_H = 192, 10, 40, 150
 
@@ -175,7 +177,7 @@ def build():
         "source": "ZIP del usuario ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO (sources/entregas_2026-11-13/, sha256 %s): 165 cuadros 192x192 "
                   "(10 de la imagen original + 155 generados, según su LEEME). Atlas = copia de los cuadros usados, sin reescalar." % SRC_SHA,
         "_generated": "GENERADO por %s: no editar a mano." % TOOL,
-        "_frame_data_status": "PROVISIONAL: nombre de relleno (el usuario no lo dio), golpes con nombres genéricos, tiempos y daños de DISEÑO. "
+        "_frame_data_status": "Nombre Brome (dado por el usuario el 2026-12-12). Golpes con nombres genéricos, tiempos y daños de DISEÑO. "
                               "Sin puño fuerte, puño aéreo, agarre ni mareo propios (la fuente no trae esos cuadros). TODO: VERIFICAR.",
         "frameSize": {"w": C, "h": C}, "anchor": {"x": 0.5, "y": round(AY / C, 6)},
         "pivot_note": "bottom_center según el LEEME; pie MEDIDO en idle (fila %d de %d). Cuadros en el aire bajados al pie." % (ground, C),
@@ -202,12 +204,14 @@ def main():
     char["atlases"]["base"]["sha256"] = sha256b(data)
     ctxt = json.dumps(char, ensure_ascii=False, indent=2) + "\n"
     rtxt0 = open(rp, encoding="utf-8").read(); R = json.loads(rtxt0)
-    entry = {"id": CID, "name": NAME, "dir": "assets/combat/%s/" % CID, "char": CID + ".char.json", "status": "playable", "provisional": True,
+    entry = {"id": CID, "name": NAME, "dir": "assets/combat/%s/" % CID, "char": CID + ".char.json", "status": "playable",
              "origen": "ZIP del usuario ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO (sources/entregas_2026-11-13/); atlas y char.json de " + TOOL,
-             "notes": "Personaje NUEVO (2026-11-13), PROVISIONAL: el usuario confirmó que es nuevo pero falta su NOMBRE, ficha y lugar en la historia "
-                      "(TODO: VERIFICAR). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. GENERADO por %s: no editar a mano." % TOOL,
-             "perfil": {"reo": None, "celda": None, "alias": None, "src": "sin expediente (personaje nuevo, sin nombre todavía)"}}
-    R["characters"] = [c for c in R["characters"] if c["id"] != CID] + [entry]
+             "notes": "Personaje NUEVO (2026-11-13). Nombre Brome dado por el usuario el 2026-12-12 (antes id personaje_complementario). Falta su ficha y lugar en la historia "
+                      "(TODO: VERIFICAR). Frame-data y daños = DISEÑO. GENERADO por %s: no editar a mano." % TOOL,
+             "perfil": {"reo": None, "celda": None, "alias": None, "src": "sin expediente (personaje nuevo)"}}
+    R["characters"] = [c for c in R["characters"] if c["id"] != CID and c["id"] not in OLD_IDS] + [entry]
+    al = R.setdefault("aliases", {})
+    for o in OLD_IDS: al[o] = CID
     ind = 1 if json.dumps(json.loads(rtxt0), ensure_ascii=False, indent=1) + "\n" == rtxt0 else 2
     rtxt = json.dumps(R, ensure_ascii=False, indent=ind) + "\n"
     for w in warn: print("AVISO:", w)

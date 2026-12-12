@@ -1,4 +1,4 @@
-# CONTINUAR AQUÍ — Legend of Presos (estado al 2026-11-15)
+# CONTINUAR AQUÍ — Legend of Presos (estado al 2026-12-12)
 
 Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs/PROJECT_STATUS.md`.
 
@@ -26,7 +26,7 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
    - Pendiente técnico: cortar a mano Semillas y las filas 6 a 9 de Tobi.
 
 4. **Conectar y recibir (2026-11-13).** El golpeado vibra durante la pausa de impacto (`render.hitShake` en `data/config.json`, solo dibujo). Auditoría de poses de los 32 en `qa/entrega_20261106/auditoria_golpes_y_reacciones.txt`.
-   - Pendiente del usuario: quién es el personaje del ZIP `sources/entregas_2026-11-13/ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO.zip` y quién el del overol naranja (falta su atlas).
+   - Resuelto el 2026-12-12: el del ZIP es Brome; el del overol naranja es El del Metropolitano (falta su atlas).
    - Pendiente del usuario: la historia de la Toxi Familia (integrantes y trama). No hay nada en el repo y no se debe inventar.
 
 5. **Personaje nuevo provisional e historia (2026-11-13).**
@@ -40,6 +40,12 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
    - Tiempos de especiales/súpers/ocultos: `data/frame_data.json` → `python3 -I tools/build_frame_data.py` (`--check`, `--revert`). Los move con `_clipTiming` los escribe ese script: no editarlos a mano.
    - Entrega del ZIP: `python3 -I tools/integrar_frames_20261115.py` y luego `build_frame_data.py`. Pendiente del usuario: corregir el tamaño que cambia entre cuadros en Diego (mareo y victoria) y Tobi (mareo y victoria, cuadros 4 y 7).
    - Medir: `node tools/qa_20261106/feel_audit.cjs . all` (ventaja en golpe/guardia, multi-golpes, cadenas en MAX).
+
+8. **Interfaz "crudo" y nombres (2026-12-12).**
+   - Tema en `styles/tema_crudo.css` (se quita su `<link>` en `game.html` para volver al anterior). HUD en la misma paleta (`engine/pg_render.js`).
+   - Capturas: `node tools/qa_20261106/ui_capturas.cjs http://127.0.0.1:8000 <dir> [ancho alto]`.
+   - Nombres: Brome (id `brome`, antes `personaje_complementario`), El Chimuelo Mami (`personaje_08`). El del Metropolitano (uniforme naranja) sigue sin atlas.
+   - `build_sofi_vestia_real.py --check` difiere en el atlas por la versión de Pillow (13.0): no regenerar sin revisar.
 
 ## Cómo probar (herramientas de este repo)
 ```bash

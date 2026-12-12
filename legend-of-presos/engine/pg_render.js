@@ -1,5 +1,6 @@
 /* PGRender — dibuja un MatchState con PixiJS. NO modifica el estado (spec 4.1).
    Mapea el espacio lógico del combate (PGSim.ARENA) a la pantalla y escala. */
+// Paleta del HUD (tema crudo, 2026-12-12): J1 rojo sangre 0xe33a3f · J2 oro 0xd4a94a · hueso 0xece5d8 · carbón 0x0c0b0a · línea 0x4f4842 · daño 0xc3161f. Solo dibujo.
 (function (global) {
   "use strict";
   const A = () => PGSim.ARENA;
@@ -70,7 +71,7 @@
     // EQUIPOS: entra otro integrante en el lado i (lo llama el orquestador al cambiar teams[i].cur). Solo dibujo.
     setFighter(i, ch, name){
       this.chars[i]=ch; this.rscale[i]=this._scaleOf(ch); this.names[i]=name; this._bannerNames(); this._bk=-1;
-      const T=this.txt; if(i===0) T.n0.text=name; else T.n1.text=name+(this.cpu?"  ·  CPU":"");
+      const T=this.txt; if(i===0) T.n0.text=String(name).toUpperCase(); else T.n1.text=String(name).toUpperCase()+(this.cpu?"  ·  CPU":"");
       this._setPortrait(i, ch.portrait);
     }
     _setPortrait(i, tex){
@@ -217,11 +218,11 @@
       let key=0, mul=1;
       for(let s=0;s<2;s++){ const st=match.teams[s].status; for(let k=0;k<st.length;k++){ key += mul*(st[k]==="active"?1:st[k]==="out"?2:0); mul*=3; } }
       if(key===this._teamKey) return; this._teamKey=key;
-      for(let s=0;s<2;s++){ const st=match.teams[s].status, col=s===0?0xf0a83a:0x6fd3b8;
+      for(let s=0;s<2;s++){ const st=match.teams[s].status, col=s===0?0xe33a3f:0xd4a94a;
         for(let k=0;k<this.teamMk[s].length;k++){ const M=this.teamMk[s][k], g=M.g, a=st[k]==="active", o=st[k]==="out";
           M.sp.alpha = o ? 0.22 : a ? 1 : 0.7; g.clear();
-          g.rect(M.x-1,M.y-1,M.S+2,M.S+2).stroke({color: a?col:0x425469, width: a?2:1});
-          if(o){ g.moveTo(M.x+2,M.y+2).lineTo(M.x+M.S-2,M.y+M.S-2).moveTo(M.x+M.S-2,M.y+2).lineTo(M.x+2,M.y+M.S-2).stroke({color:0xe04a3c,width:2}); } } }
+          g.rect(M.x-1,M.y-1,M.S+2,M.S+2).stroke({color: a?col:0x4f4842, width: a?2:1});
+          if(o){ g.moveTo(M.x+2,M.y+2).lineTo(M.x+M.S-2,M.y+M.S-2).moveTo(M.x+M.S-2,M.y+2).lineTo(M.x+2,M.y+M.S-2).stroke({color:0xc3161f,width:2}); } } }
     }
     // fundido entre rondas (0..1): a negro al final de la secuencia de K.O. y de regreso al empezar la ronda siguiente.
     // Solo lee el estado. No hay fundido al terminar la pelea (ahí siguen los resultados).
@@ -315,13 +316,13 @@
       // marcos de retrato, barras de vida y de poder (fijos)
       for(let i=0;i<2;i++){
         const sx = i===0 ? 16 : W-16-L.pw;
-        st.rect(sx-2,12-2,L.pw+4,L.pw+4).fill({color:0x0b1016,alpha:.85}).stroke({color:i===0?0xf0a83a:0x6fd3b8,width:2});
+        st.rect(sx-2,12-2,L.pw+4,L.pw+4).fill({color:0x0c0b0a,alpha:.85}).stroke({color:i===0?0xe33a3f:0xd4a94a,width:2});
         const bx = i===0 ? L.bx : W-L.bx-L.bw;
-        st.rect(bx-2,L.by-2,L.bw+4,L.bh+4).fill({color:0x0b1016,alpha:.85}).stroke({color:0x425469,width:1});
+        st.rect(bx-2,L.by-2,L.bw+4,L.bh+4).fill({color:0x0c0b0a,alpha:.85}).stroke({color:0x4f4842,width:1});
         const mx = i===0 ? (C?L.bx:16) : W-(C?L.bx:16)-L.mw; this.L['mx'+i]=mx;
-        st.rect(mx-2,L.my-2,L.mw+4,L.mh+4).fill({color:0x0b1016,alpha:.8}).stroke({color:0x425469,width:1});
+        st.rect(mx-2,L.my-2,L.mw+4,L.mh+4).fill({color:0x0c0b0a,alpha:.8}).stroke({color:0x4f4842,width:1});
       }
-      st.rect(W/2-30,10,60,40).fill({color:0x0b1016,alpha:.88}).stroke({color:0x425469,width:1});
+      st.rect(W/2-30,10,60,40).fill({color:0x0c0b0a,alpha:.88}).stroke({color:0x4f4842,width:1});
       // retratos de filiación (rect precalculado en datos: char.json.portrait)
       this.hudPor=[null,null];
       for(let i=0;i<2;i++) this._setPortrait(i, this.chars[i].portrait);   // sin rect en datos: marco vacío
@@ -331,41 +332,42 @@
       if(this.team){ const S=C?22:15, G=3; this.teamMk=[[],[]];   // táctil: más grandes (en un teléfono 15 quedaba en ~10 px)
         for(let s=0;s<2;s++) for(let k=0;k<this.team[s].length;k++){
           const x = s===0 ? (L.bx+L.bw-S-k*(S+G)) : (W-L.bx-L.bw+k*(S+G)), y=L.by+L.bh+5, por=this.team[s][k].ch.portrait;
-          const sp=new PIXI.Sprite(por||PIXI.Texture.WHITE); sp.width=S; sp.height=S; sp.x=x; sp.y=y; if(!por) sp.tint=0x243140;
+          const sp=new PIXI.Sprite(por||PIXI.Texture.WHITE); sp.width=S; sp.height=S; sp.x=x; sp.y=y; if(!por) sp.tint=0x25221f;
           if(s===1){ sp.scale.x=-Math.abs(sp.scale.x); sp.x=x+S; }
           const g=new PIXI.Graphics(); H_.addChild(sp); H_.addChild(g); this.teamMk[s].push({ sp, g, x, y, S }); } }
       // barras dinámicas
-      this.hpRed=[this._bar(0xe04a3c),this._bar(0xe04a3c)]; this.hpFill=[this._bar(0xe8e3d6),this._bar(0xe8e3d6)];
-      this.mFill=[this._bar(0xf0a83a),this._bar(0x6fd3b8)]; this.mMax=[this._bar(0xffc76b),this._bar(0xb8fff0)];
+      this.hpRed=[this._bar(0xc3161f),this._bar(0xc3161f)]; this.hpFill=[this._bar(0xece5d8),this._bar(0xece5d8)];
+      this.mFill=[this._bar(0xe33a3f),this._bar(0xd4a94a)]; this.mMax=[this._bar(0xecc76f),this._bar(0xf3dca0)];
       for(let i=0;i<2;i++){ this.hpRed[i].height=this.hpFill[i].height=L.bh; this.hpRed[i].y=this.hpFill[i].y=L.by;
         this.mFill[i].height=L.mh; this.mFill[i].y=L.my; this.mMax[i].height=3; this.mMax[i].y = this.touchHud ? L.my+L.mh+3 : L.my-6; }   // táctil: bajo la barra (no tapa el nombre)
       this._hpShown=[null,null]; this._hpRedV=[null,null]; this._hpHold=[0,0]; this._tickPrev=-1;
       // textos
       const T=this.txt={};
-      T.timer=this._txt(30,0xe8e3d6,DISP,"700"); T.timer.anchor.set(0.5,0.5); T.timer.x=W/2; T.timer.y=31;
-      T.n0=this._txt(L.fs,0xe8e3d6); T.n0.x=L.bx; T.n0.y=L.by+L.bh+4;
-      T.n1=this._txt(L.fs,0xe8e3d6); T.n1.anchor.set(1,0); T.n1.x=W-L.bx; T.n1.y=L.by+L.bh+4;
-      T.n0.text=this.names[0]; T.n1.text=this.names[1]+(this.cpu?"  ·  CPU":"");
+      T.timer=this._txt(30,0xece5d8,DISP,"700"); T.timer.anchor.set(0.5,0.5); T.timer.x=W/2; T.timer.y=31;
+      // nombres: mayúsculas condensadas con contorno (tema crudo, solo dibujo)
+      T.n0=this._txt(L.fs+2,0xece5d8,DISP,"700",3); T.n0.x=L.bx; T.n0.y=L.by+L.bh+3; T.n0.style.letterSpacing=1;
+      T.n1=this._txt(L.fs+2,0xece5d8,DISP,"700",3); T.n1.anchor.set(1,0); T.n1.x=W-L.bx; T.n1.y=L.by+L.bh+3; T.n1.style.letterSpacing=1;
+      T.n0.text=String(this.names[0]).toUpperCase(); T.n1.text=String(this.names[1]).toUpperCase()+(this.cpu?"  ·  CPU":"");
       // etiqueta de poder: escritorio = encima de la barra; táctil = al lado interior de la barra (misma fila)
-      T.m0=this._txt(L.ms,0x9aa7b4); T.m1=this._txt(L.ms,0x9aa7b4);
+      T.m0=this._txt(L.ms,0xa59d92); T.m1=this._txt(L.ms,0xa59d92);
       if(C){ T.m0.anchor.set(0,0.5); T.m0.x=L.mx0+L.mw+8; T.m0.y=L.my+L.mh/2; T.m1.anchor.set(1,0.5); T.m1.x=L.mx1-8; T.m1.y=L.my+L.mh/2; }
       else { T.m0.x=16; T.m0.y=L.my-20; T.m1.anchor.set(1,0); T.m1.x=W-16; T.m1.y=L.my-20; }
-      T.c0=this._txt(34,0xf0a83a,DISP,"700",4); T.c0.x=18; T.c0.y=150;
-      T.c1=this._txt(34,0x6fd3b8,DISP,"700",4); T.c1.anchor.set(1,0); T.c1.x=W-18; T.c1.y=150;
-      T.cd0=this._txt(13,0xe8e3d6,null,null,3); T.cd0.x=18; T.cd0.y=190; T.cd1=this._txt(13,0xe8e3d6,null,null,3); T.cd1.anchor.set(1,0); T.cd1.x=W-18; T.cd1.y=190;
-      T.center=this._txt(72,0xe8e3d6,DISP,"700",7); T.center.anchor.set(0.5,0.5); T.center.x=W/2; T.center.y=H*0.42;
-      T.cut=this._txt(40,0xffc76b,DISP,"700",5); T.cut.anchor.set(0.5,0.5); T.cut.x=W/2; T.cut.y=110;
-      T.dbg=this._txt(12,0x6fd3b8,'monospace',"600"); T.dbg.x=18; T.dbg.y=232;
+      T.c0=this._txt(34,0xe33a3f,DISP,"700",4); T.c0.x=18; T.c0.y=150;
+      T.c1=this._txt(34,0xd4a94a,DISP,"700",4); T.c1.anchor.set(1,0); T.c1.x=W-18; T.c1.y=150;
+      T.cd0=this._txt(13,0xece5d8,null,null,3); T.cd0.x=18; T.cd0.y=190; T.cd1=this._txt(13,0xece5d8,null,null,3); T.cd1.anchor.set(1,0); T.cd1.x=W-18; T.cd1.y=190;
+      T.center=this._txt(72,0xece5d8,DISP,"700",7); T.center.anchor.set(0.5,0.5); T.center.x=W/2; T.center.y=H*0.42;
+      T.cut=this._txt(40,0xecc76f,DISP,"700",5); T.cut.anchor.set(0.5,0.5); T.cut.x=W/2; T.cut.y=110;
+      T.dbg=this._txt(12,0xd4a94a,'monospace',"600"); T.dbg.x=18; T.dbg.y=232;
       // letreros de sistema (contragolpe, guardia rota, recuperación) del lado de quien lo provocó
-      T.nt0=this._txt(C?20:18,0xffc76b,DISP,"700",4); T.nt0.x=18; T.nt0.y=212;
-      T.nt1=this._txt(C?20:18,0xffc76b,DISP,"700",4); T.nt1.anchor.set(1,0); T.nt1.x=W-18; T.nt1.y=212;
+      T.nt0=this._txt(C?20:18,0xecc76f,DISP,"700",4); T.nt0.x=18; T.nt0.y=212;
+      T.nt1=this._txt(C?20:18,0xecc76f,DISP,"700",4); T.nt1.anchor.set(1,0); T.nt1.x=W-18; T.nt1.y=212;
       // modo Entrenamiento: ventaja al frame del último intercambio (pg_training.js) + ayuda de teclas
-      T.adv=this._txt(C?22:20,0xe8e3d6,DISP,"700",4); T.adv.anchor.set(0.5,0); T.adv.x=W/2; T.adv.y=74;
-      T.advSub=this._txt(C?13:12,0x9aa7b4,null,null,3); T.advSub.anchor.set(0.5,0); T.advSub.x=W/2; T.advSub.y=98;
+      T.adv=this._txt(C?22:20,0xece5d8,DISP,"700",4); T.adv.anchor.set(0.5,0); T.adv.x=W/2; T.adv.y=74;
+      T.advSub=this._txt(C?13:12,0xa59d92,null,null,3); T.advSub.anchor.set(0.5,0); T.advSub.x=W/2; T.advSub.y=98;
       for(const k in T) H_.addChild(T[k]);
       this.pips=new PIXI.Graphics(); H_.addChild(this.pips); this._pipKey="";
       // barra de GUARDIA: tira fina sobre la vida, solo visible cuando no está llena
-      this.gdBack=[this._bar(0x0b1016),this._bar(0x0b1016)]; this.gdFill=[this._bar(0x9aa7b4),this._bar(0x9aa7b4)];
+      this.gdBack=[this._bar(0x0c0b0a),this._bar(0x0c0b0a)]; this.gdFill=[this._bar(0xa59d92),this._bar(0xa59d92)];
       for(let i=0;i<2;i++){ this.gdBack[i].height=4; this.gdBack[i].y=L.by-7; this.gdBack[i].width=L.bw*0.6; this.gdBack[i].x = i===0 ? L.bx : W-L.bx-L.bw*0.6;
         this.gdFill[i].height=2; this.gdFill[i].y=L.by-6; }
       this.training=null; this._advKey=""; this._ntKind=["",""]; this._ntFrame=[-1,-1];
@@ -388,7 +390,7 @@
         const fill=this.hpFill[i], red=this.hpRed[i];
         fill.width=fw; red.width=rw;
         if(i===0){ fill.x=L.bx; red.x=L.bx; } else { fill.x=W-L.bx-fw; red.x=W-L.bx-rw; }
-        fill.tint = k<0.3 ? 0xf0a83a : 0xe8e3d6;
+        fill.tint = k<0.3 ? 0xe33a3f : 0xece5d8;
         // poder (barra inferior) + MAX
         const mk=Math.max(0,f.meter/f.maxMeter), mw=L.mw*mk, mf=this.mFill[i];
         const m0 = i===0 ? L.mx0 : L.mx1;   // borde izquierdo del marco de la barra de poder
@@ -396,7 +398,7 @@
         const mm=this.mMax[i]; const maxK = f.maxMode ? Math.max(0,f.maxT/(match.cfg.timing.maxDur||360)) : 0;
         mm.visible=!!f.maxMode; mm.width=L.mw*maxK; mm.x = i===0 ? m0 : m0+L.mw-L.mw*maxK;
         const mt = f.maxMode ? "MAX" : (mk>=1 ? "Súper lista" : "Poder"); const tt=i===0?T.m0:T.m1; if(tt.text!==mt) tt.text=mt;
-        this._fill(tt, f.maxMode ? 0xffc76b : (mk>=1 ? (i===0?0xf0a83a:0x6fd3b8) : 0x9aa7b4));
+        this._fill(tt, f.maxMode ? 0xecc76f : (mk>=1 ? (i===0?0xe33a3f:0xd4a94a) : 0xa59d92));
         // combos: se quedan visibles un momento después del último golpe
         const cc=f.comboCount, ct=i===0?T.c0:T.c1, cd=i===0?T.cd0:T.cd1;
         if(cc>1){ this._comboShow[i]=50; this._lastCombo[i]=cc; this._lastComboDmg[i]=f.comboDamage; }
@@ -408,18 +410,18 @@
         else { ct.visible=cd.visible=false; }
       }
       const tv=Math.ceil(match.timer/60); if(tv!==this._timerVal){ this._timerVal=tv; T.timer.text = tv>99 ? "∞" : String(tv); }
-      this._fill(T.timer, (tv<=10 && match.phase==="fight") ? 0xe04a3c : 0xe8e3d6);
+      this._fill(T.timer, (tv<=10 && match.phase==="fight") ? 0xc3161f : 0xece5d8);
       // rondas ganadas (rombos junto al reloj); solo se redibuja si cambian
       const wins=match.wins||[0,0], toWin=(match.cfg&&match.cfg.timing.roundsToWin)||2, pk=wins[0]*10000+wins[1]*100+toWin;   // clave numérica (sin cadena por cuadro)
       if(this.teamMk && match.teams) this._teamHud(match);
       else if(pk!==this._pipKey){ this._pipKey=pk; const g=this.pips; g.clear();
-        for(let r=0;r<toWin;r++){ const d=(x,on,col)=>g.poly([x,56,x+5,61,x,66,x-5,61]).fill({color:on?col:0x243140}).stroke({color:0x425469,width:1});
-          d(W/2-12-r*13, r<wins[0], 0xf0a83a); d(W/2+12+r*13, r<wins[1], 0x6fd3b8); } }
+        for(let r=0;r<toWin;r++){ const d=(x,on,col)=>g.poly([x,56,x+5,61,x,66,x-5,61]).fill({color:on?col:0x25221f}).stroke({color:0x4f4842,width:1});
+          d(W/2-12-r*13, r<wins[0], 0xe33a3f); d(W/2+12+r*13, r<wins[1], 0xd4a94a); } }
       // cut-in: el NOMBRE del súper / llave que se está ejecutando (legibilidad)
       let cut="";
       if(match.cinematic){ const a=match.cinematic.actor, f=F[a], def=this.chars[a]&&this.chars[a].def;
         const mv=def&&f&&f.move&&def.moves[f.move]; cut = (mv&&mv.name) ? mv.name : (match.cinematic.kind==='grab' ? "Llave" : "Súper");
-        this._fill(T.cut, a===0 ? 0xf0a83a : 0x6fd3b8); }
+        this._fill(T.cut, a===0 ? 0xe33a3f : 0xd4a94a); }
       if(cut!==this._cutKey){ this._cutKey=cut; T.cut.text=cut; } T.cut.visible=!!cut;
       // letreros de fase. Clave NUMÉRICA: el texto solo se arma cuando cambia (antes "Ronda "+n cada frame = basura).
       // K.O.: primero la CAUSA (K.O. / Tiempo / Doble K.O.), luego "Perfecto" si aplica, luego el RESULTADO mientras posa.
@@ -435,14 +437,14 @@
         else if(match.perfect && since<wp+(TM.perfectFrames||0)) bk=20;
         else if(match.over) bk = match.winner<0 ? 30 : (match.teams ? 51 : 31)+match.winner;
         else bk = match.roundWinner<0 ? 30 : 41+match.roundWinner; }
-      if(bk!==this._bk){ this._bk=bk; let s="", col=0xe8e3d6;
+      if(bk!==this._bk){ this._bk=bk; let s="", col=0xece5d8;
         if(bk>=100) s="Ronda "+(bk-100); else if(bk===99) s="Ronda final"; else if(bk===1) s="¡Pelea!";
-        else if(bk>=10 && bk<20){ s=BANNER_CAUSE[bk-10]; col=0xe04a3c; }
+        else if(bk>=10 && bk<20){ s=BANNER_CAUSE[bk-10]; col=0xc3161f; }
         else if(bk===20){ s="Perfecto"; col=0xffd36b; }
         else if(bk===30) s="Empate";
-        else if(bk===31||bk===32){ const w=bk-31; s="Gana "+this.bannerNames[w]; col=w?0x6fd3b8:0xf0a83a; }
-        else if(bk===41||bk===42){ const w=bk-41; s="Ronda para "+this.bannerNames[w]; col=w?0x6fd3b8:0xf0a83a; }
-        else if(bk===51||bk===52){ const w=bk-51; s = w===0 ? "Gana el equipo de J1" : (this.cpu ? "Gana el equipo de la CPU" : "Gana el equipo de J2"); col=w?0x6fd3b8:0xf0a83a; }
+        else if(bk===31||bk===32){ const w=bk-31; s="Gana "+this.bannerNames[w]; col=w?0xd4a94a:0xe33a3f; }
+        else if(bk===41||bk===42){ const w=bk-41; s="Ronda para "+this.bannerNames[w]; col=w?0xd4a94a:0xe33a3f; }
+        else if(bk===51||bk===52){ const w=bk-51; s = w===0 ? "Gana el equipo de J1" : (this.cpu ? "Gana el equipo de la CPU" : "Gana el equipo de J2"); col=w?0xd4a94a:0xe33a3f; }
         const t=T.center; t.text=s; this._fill(t,col); t.visible=!!s;
         // nombres largos: se reduce para que quepa en la arena (solo cuando cambia el letrero)
         t.scale.set(1); if(s){ const mw=W*0.9; if(t.width>mw) t.scale.set(mw/t.width); } }
@@ -450,23 +452,23 @@
       for(let i=0;i<2;i++){ const f=F[i], k=f.maxGuard?f.guard/f.maxGuard:1, vis=k<0.999 && match.phase==="fight";
         this.gdBack[i].visible=this.gdFill[i].visible=vis;
         if(vis){ const gw=L.bw*0.6*k, gf=this.gdFill[i]; gf.width=gw; gf.x = i===0 ? L.bx+1 : W-L.bx-gw-1;
-          gf.tint = k<0.25 ? ((match.frame%8<4)?0xe04a3c:0xf0a83a) : 0x9aa7b4; } }
+          gf.tint = k<0.25 ? ((match.frame%8<4)?0xc3161f:0xe33a3f) : 0xa59d92; } }
       // letreros de sistema: 50 frames desde que el simulador los emitió (match.notice, sin basura)
       // (sin cadenas por frame: se compara tipo + frame del letrero; antes se concatenaban cada frame)
       const N=match.notice;
       for(let i=0;i<2;i++){ const t=i===0?T.nt0:T.nt1, on = !!(N && N.side===i && NOTICE_TXT[N.kind] && match.frame-N.frame<50);
         const kind = on ? N.kind : "", fr = on ? N.frame : -1;
-        if(kind!==this._ntKind[i] || fr!==this._ntFrame[i]){ this._ntKind[i]=kind; this._ntFrame[i]=fr; t.text = on ? NOTICE_TXT[kind] : ""; this._fill(t, kind==="crush"?0xa8d8ff:0xffc76b); }
+        if(kind!==this._ntKind[i] || fr!==this._ntFrame[i]){ this._ntKind[i]=kind; this._ntFrame[i]=fr; t.text = on ? NOTICE_TXT[kind] : ""; this._fill(t, kind==="crush"?0xa8d8ff:0xecc76f); }
         t.visible=on; if(on) t.alpha=Math.min(1,(50-(match.frame-N.frame))/12); }
       // ventaja al frame (solo Entrenamiento)
       const TR=this.training;
       if(TR && TR.last && TR.last.valid){ const Lt=TR.last, key=Lt.frame+":"+Lt.adv;
         if(key!==this._advKey){ this._advKey=key;
           T.adv.text = "Ventaja " + (Lt.adv>0?"+":"") + Lt.adv;
-          this._fill(T.adv, Lt.adv>0 ? 0x6fd3b8 : Lt.adv<0 ? 0xe04a3c : 0xe8e3d6);
+          this._fill(T.adv, Lt.adv>0 ? 0xd4a94a : Lt.adv<0 ? 0xc3161f : 0xece5d8);
           T.advSub.text = ({hit:"al golpe", block:"en guardia", crush:"guardia rota"}[Lt.kind]||Lt.kind) + (Lt.hits>1 ? " · combo de "+Lt.hits : "") + (Lt.side===1 ? " · del maniquí" : ""); }
         T.adv.visible=T.advSub.visible=true; }
-      else { T.adv.visible=T.advSub.visible=!!TR; if(TR && this._advKey!=="none"){ this._advKey="none"; T.adv.text="Ventaja —"; this._fill(T.adv,0x9aa7b4); T.advSub.text="golpea al maniquí para medir"; } }
+      else { T.adv.visible=T.advSub.visible=!!TR; if(TR && this._advKey!=="none"){ this._advKey="none"; T.adv.text="Ventaja —"; this._fill(T.adv,0xa59d92); T.advSub.text="golpea al maniquí para medir"; } }
       // fps / lectura de depuración (modo F)
       this._frames++; const now=performance.now();
       if(now-this._fpsT>=500){ this._fps=Math.round(this._frames*1000/(now-this._fpsT)); this._frames=0; this._fpsT=now; }

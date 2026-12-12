@@ -18,6 +18,10 @@
   - Chispas de impacto propias (los 43 FX de garras; 2026-11-10). Pendiente: confirmar qué chispa va en cada golpe.
   - Pendiente: la pose "derribada" Vestía está recostada (71 px de alto; la base, acostada, mide 37).
 
+## Al 2026-12-12
+- Interfaz con tema "crudo" (`styles/tema_crudo.css`) y HUD en la misma paleta.
+- Nombres: Brome y El Chimuelo Mami. El del Metropolitano espera su atlas.
+
 ## Al 2026-11-13
 - 33 jugables: se agregó `personaje_complementario` (provisional, sin nombre). Reacciones nuevas de Nadia, Regente y Tobi. El golpeado vibra en la pausa de impacto.
 - Historia entre combates: estructura lista en `data/story.json`, con textos de relleno ocultos. Falta el contenido (Toxi Familia).

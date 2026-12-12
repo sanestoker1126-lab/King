@@ -1,0 +1,272 @@
+/* =====================================================================
+   Legend of Presos — TEMA "CRUDO" (2026-12-12)
+   Dirección: thriller de narco en Jalisco — expediente policial, concreto, rojo sangre, oro y cinta de peligro.
+   Pedido del usuario: "más profesional y más moderna, con la temática de la crudeza del cártel de Jalisco".
+   SIN logos, siglas, nombres ni símbolos de organizaciones reales: la crudeza sale del material (concreto, cinta, sellos de
+   expediente, grano), no de insignias.
+   Se carga DESPUÉS de game.css y solo redefine tokens y piel de las mismas clases: la lógica, la navegación y los tamaños
+   táctiles no cambian. Para volver al tema anterior basta quitar su <link> de game.html.
+   Rendimiento Android: sin backdrop-filter ni mix-blend; el grano es UNA imagen estática; animaciones solo transform/opacity.
+   ===================================================================== */
+
+:root,.pg-menu,.pg-sel{
+  /* concreto y carbón */
+  --carbon:#0a0909; --muro:#121110; --muro-2:#1a1817; --muro-3:#25221f; --linea:#34302c; --linea-2:#4f4842;
+  /* hueso y ceniza (texto) */
+  --tiza:#ece5d8; --acero:#a59d92; --acero-2:#71695f;
+  /* oro (valores, selección) · sangre (acción, foco, peligro) · cinta (avisos) */
+  --sodio:#d4a94a; --sodio-2:#ecc76f; --sodio-osc:#5c4615;
+  --sangre:#c3161f; --sangre-2:#e33a3f; --sangre-osc:#4a0b0f;
+  --alarma:var(--sangre-2); --fosforo:#d4a94a; --fosforo-osc:#5c4615;
+  --cinta:#f2c200;
+  --p1:var(--sangre-2); --p2:var(--sodio);
+  --r-s:2px; --r-m:3px;
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --cinta-bg:repeating-linear-gradient(135deg,var(--cinta) 0 14px,#111 14px 28px);
+}
+html,body{background:var(--carbon)}
+.pg-ui{background:var(--carbon)}
+.pg-ui.pg-over{background:#070606d6}
+
+/* grano + viñeta sobre TODA la interfaz (no sobre el combate: .pg-ui está oculto mientras se pelea) */
+.pg-ui::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;background-image:var(--grano);opacity:.07}
+.pg-ui::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:39;
+  background:radial-gradient(ellipse at 50% 45%,transparent 45%,#000000a8 100%)}
+
+/* las pantallas con muro de fondo: el muro queda frío y sucio, con calor rojo desde abajo */
+.pg-title,.pg-menu,.pg-optscene,.pg-ending,.pg-tour-wall{
+  background:
+    linear-gradient(0deg,#4a0b0f66 0%,transparent 38%),
+    linear-gradient(90deg,#070606ee 0%,#070606b0 42%,#07060622 100%)}
+
+/* ---------- tipografía ---------- */
+.pg-h{font-family:var(--f-disp);text-transform:uppercase;letter-spacing:.035em;font-size:clamp(22px,2.6vw,30px);display:flex;align-items:center;gap:12px}
+.pg-h::before{content:"";flex:0 0 auto;width:10px;height:.78em;background:var(--sangre);box-shadow:4px 0 0 #00000080}
+.pg-head{border-bottom:1px solid var(--linea);padding-bottom:8px;position:relative}
+.pg-head::after{content:"";position:absolute;left:0;bottom:-1px;width:min(220px,30%);height:2px;background:var(--sangre)}
+.pg-head-ctx{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:600;color:var(--acero)}
+
+/* ---------- ayudas de control ---------- */
+.pg-hints{color:var(--acero);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.pg-key{border-radius:2px;border:1px solid var(--linea-2);border-bottom-width:2px;background:#151312;color:var(--tiza);font-size:10px}
+
+/* ---------- botones: losas de concreto; la acción principal es roja ---------- */
+.pgb{border-radius:var(--r-s);border:1px solid var(--linea-2);background:linear-gradient(180deg,#1d1b19,#141211);color:var(--tiza);
+  font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 1px 0 #ffffff0d}
+.pgb:hover:not(:disabled){background:linear-gradient(180deg,#26221f,#1a1715);border-color:var(--sangre-2)}
+.pgb.prim{background:linear-gradient(180deg,var(--sangre-2),var(--sangre));border-color:#ff6a6e40;color:#fff6ee;text-shadow:0 1px 0 #00000070;
+  box-shadow:inset 0 1px 0 #ffffff30,0 6px 16px #c3161f33}
+.pgb.prim:hover:not(:disabled){background:linear-gradient(180deg,#f04b50,var(--sangre-2));border-color:#ff8a8d80}
+.pgb.ghost{background:transparent;border-color:transparent;color:var(--acero);box-shadow:none}
+.pgb.ghost:hover:not(:disabled){color:var(--tiza);background:#1a1817;border-color:transparent}
+.pg-list .pgb{border-left:3px solid var(--linea-2)}
+.pg-list .pgb.prim{border-left-color:#ff8a8d}
+.pg-list .pgb.pg-focus,.pg-list .pgb:hover:not(:disabled){border-left-color:var(--sangre-2)}
+
+/* foco: retícula roja (mismo lenguaje en todo el juego) */
+.pg-focus::after{inset:-5px;
+  background:
+    linear-gradient(var(--sangre-2),var(--sangre-2)) left top/14px 2px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) left top/2px 14px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) right top/14px 2px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) right top/2px 14px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) left bottom/14px 2px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) left bottom/2px 14px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) right bottom/14px 2px no-repeat,
+    linear-gradient(var(--sangre-2),var(--sangre-2)) right bottom/2px 14px no-repeat}
+:focus-visible{outline-color:var(--sangre-2)}
+
+/* segmentados, pestañas, interruptores, deslizadores */
+.pg-seg{border-radius:var(--r-s);background:#121110;border-color:var(--linea-2)}
+.pg-seg>button{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800;color:var(--acero);border-right-color:var(--linea)}
+.pg-seg>button.on{background:var(--sangre);color:#fff6ee}
+.pg-seg>button:hover:not(.on){color:var(--tiza)}
+.pg-tab{text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:800}
+.pg-tab.on{border-bottom-color:var(--sangre-2)}
+.pg-switch{border-radius:2px;background:#1a1817}
+.pg-switch::before{border-radius:1px}
+.pg-switch.on{background:var(--sangre-osc);border-color:var(--sangre-2)}
+.pg-switch.on::before{background:var(--sangre-2)}
+.pg-range input{accent-color:var(--sangre-2)}
+.pg-kbtn{border-radius:2px;background:#1a1817}
+.pg-kbtn.wait{border-color:var(--sangre-2);color:var(--sangre-2)}
+.pg-opt{border-bottom-color:#34302c99}
+.pg-opt label{letter-spacing:.02em}
+
+/* =============== TÍTULO =============== */
+.pg-logo-a{color:var(--sangre-2);font-weight:800;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(11px,1.3vw,15px)}
+.pg-logo-a::before{content:"";display:inline-block;width:34px;height:2px;background:var(--sangre-2);vertical-align:middle;margin-right:12px}
+.pg-logo-b{text-transform:uppercase;letter-spacing:.01em;color:var(--tiza);text-shadow:0 0 1px #000,6px 6px 0 #00000080}
+.pg-logo-b>span:last-child{color:#fff;-webkit-text-stroke:0}
+.pg-logo::after{content:"";display:block;width:min(420px,60vw);height:6px;margin-top:14px;background:var(--cinta-bg);opacity:.9}
+.pg-press{text-transform:uppercase;letter-spacing:.14em;font-size:clamp(13px,1.4vw,16px);font-weight:800}
+.pg-press .pg-key{border-color:var(--sangre-2);color:var(--tiza)}
+.pg-version{text-transform:uppercase;letter-spacing:.14em;font-size:10px}
+
+/* =============== MENÚ: expediente clasificado =============== */
+.pg-menu .pg-mpanel{width:min(500px,100%);margin-left:0;padding:16px 18px 12px;border-radius:0;
+  border:1px solid #34302c;border-top:3px solid var(--sangre);
+  background:linear-gradient(180deg,#151312f2,#0d0c0bf2);box-shadow:0 22px 48px #000000b0;position:relative}
+.pg-menu .pg-mpanel::before{content:"CLASIFICADO";position:absolute;bottom:-11px;right:18px;transform:rotate(-4deg);background:#0d0c0b;
+  padding:3px 8px;border:2px solid #e33a3fcc;color:#e33a3fdd;font:800 10px/1 var(--f-ui);letter-spacing:.24em;pointer-events:none}
+.pg-menu .pg-logo-a{color:var(--sangre-2);text-shadow:none;letter-spacing:.34em;font-size:11px}
+.pg-menu .pg-logo-a::before{width:18px;margin-right:8px}
+.pg-menu .pg-mlogo{text-transform:uppercase;letter-spacing:.015em;color:var(--tiza);text-shadow:4px 4px 0 #00000090;font-size:clamp(26px,3.2vw,38px)}
+.pg-menu .pg-modes{border-top:1px solid #34302c;border-bottom:1px solid #34302c;padding:6px 0;gap:1px}
+.pg-menu .pg-mode{border-left:3px solid transparent;padding:5px 12px 5px 14px;min-height:42px}
+.pg-menu .pg-mode b{font-family:var(--f-disp);text-transform:uppercase;letter-spacing:.04em;font-size:clamp(20px,2.1vw,25px);color:#cfc7ba}
+.pg-menu .pg-mode small{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;color:var(--acero-2)}
+.pg-menu .pg-mode.quick b{color:var(--sodio)} .pg-menu .pg-mode.quick small{color:var(--sodio-2)}
+.pg-menu .pg-mode.pg-focus,.pg-menu .pg-mode:hover{transform:translateX(6px);border-left-color:var(--sangre-2);
+  background:linear-gradient(90deg,#c3161f30,#c3161f0a 70%,transparent);box-shadow:none}
+.pg-menu .pg-mode.pg-focus b,.pg-menu .pg-mode:hover b{color:#fff}
+.pg-menu .pg-mode.pg-focus small,.pg-menu .pg-mode:hover small{color:var(--tiza)}
+.pg-menu .pg-mdesc{color:#b5ada1;font-size:12.5px;line-height:1.45;border-left:2px solid #34302c;padding-left:10px}
+/* cinta de peligro cruzando la esquina */
+.pg-menu::after{content:"PELIGRO · NO PASAR · PELIGRO · NO PASAR · PELIGRO · NO PASAR · PELIGRO · NO PASAR · PELIGRO · NO PASAR";
+  position:absolute;right:-90px;top:clamp(54px,13vh,110px);width:min(820px,66vw);transform:rotate(7deg);transform-origin:right center;
+  padding:6px 0;background:var(--cinta);color:#111;font:800 12px/1 var(--f-ui);letter-spacing:.34em;white-space:nowrap;overflow:hidden;
+  box-shadow:0 10px 24px #000000a0;border-top:2px solid #111;border-bottom:2px solid #111;pointer-events:none;opacity:.92}
+@media (max-height:440px){ .pg-menu::after{display:none} .pg-menu .pg-mpanel::before{display:none} }
+
+/* =============== SELECCIÓN: fichas del expediente =============== */
+.pg-sel .pg-head{border-bottom-color:#34302c}
+.pg-sel .pg-h{color:var(--tiza);text-shadow:none}
+.pg-file,.pg-sel .pg-file{border-radius:var(--r-m);border:1px solid #34302c;box-shadow:inset 0 0 0 1px #00000060;
+  background:linear-gradient(160deg,#181614,#0e0d0c 70%)}
+.pg-file.active,.pg-sel .pg-file.active{border-color:var(--sel);box-shadow:inset 0 3px 0 var(--sel),0 12px 28px #00000080}
+.pg-tagp,.pg-sel .pg-tagp{border-radius:0;font-size:10px;letter-spacing:.14em;padding:4px 10px;color:#0a0909}
+.pg-file.p1 .pg-tagp{color:#fff6ee}
+.pg-booth,.pg-sel .pg-booth{border-radius:2px;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 23px,#ffffff0b 23px 24px),
+    repeating-linear-gradient(0deg,transparent 0 119px,#c3161f40 119px 121px),
+    linear-gradient(180deg,#1b1917,#0c0b0a)}
+.pg-name{font-family:var(--f-disp);text-transform:uppercase;letter-spacing:.02em}
+.pg-alias{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800}
+.pg-facts dt{text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.pg-trait{border-radius:1px;background:#25221f;border-left:2px solid var(--sangre);text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.pg-vsmark,.pg-sel .pg-vsmark{color:var(--sangre-2);text-shadow:4px 4px 0 #000;font-size:clamp(30px,4.4vw,58px)}
+.pg-sel .pg-roster-head{font-family:var(--f-ui);font-weight:800;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--sangre-2)}
+.pg-sel .pg-roster-head b{color:var(--sangre-2);text-shadow:none}
+.pg-sel .pg-roster-head small{color:var(--acero);letter-spacing:.14em}
+
+/* cartas del carrusel */
+.pg-sel .pg-cells{scrollbar-color:var(--sangre) #151312}
+.pg-sel .pg-cells::-webkit-scrollbar-thumb{background:var(--sangre)}
+.pg-sel .pg-cell{border-radius:4px;border:1px solid #3a3430;background:linear-gradient(160deg,#171513,#0a0909 76%);box-shadow:0 10px 22px #000c}
+.pg-sel .pg-cell::before{border-radius:3px;border-color:#ffffff10}
+.pg-sel .pg-cell.pg-center{border-color:var(--sangre-2);box-shadow:0 0 0 1px #e33a3f90,0 16px 32px #000e,0 0 26px #c3161f40;filter:none}
+.pg-sel .pg-cell:hover,.pg-sel .pg-cell.pg-focus{border-color:var(--sangre-2);box-shadow:0 0 0 1px #e33a3f80,0 0 16px #c3161f40}
+.pg-sel .pg-cell.pick1{border-color:var(--p1);box-shadow:0 0 0 1px var(--p1),0 0 14px #e33a3f55}
+.pg-sel .pg-cell.pick2{border-color:var(--p2);box-shadow:0 0 0 1px var(--p2),0 0 14px #d4a94a45}
+.pg-sel .pg-card-face{filter:saturate(.82) contrast(1.08)}
+.pg-sel .pg-card-face::after{background:linear-gradient(180deg,#0a090900 30%,#0a0909f2 100%),linear-gradient(125deg,#c3161f14,transparent 55%)}
+.pg-sel .pg-card-brand{border-radius:0;border-left:2px solid var(--sangre-2);background:#0a0909e6;color:var(--tiza);font-size:8px;letter-spacing:.2em;text-shadow:none}
+.pg-sel .pg-card-data{border-top:1px solid #c3161f80;background:linear-gradient(180deg,#0a090900 0%,#0a0909f0 24%)}
+.pg-sel .pg-card-name{text-transform:uppercase;letter-spacing:.03em}
+.pg-sel .pg-card-alias{color:var(--sodio-2);text-transform:uppercase;letter-spacing:.1em;font-size:9px}
+.pg-sel .pg-card-profile{color:#c9c1b5;letter-spacing:.04em}
+/* "energía" de la ficha: barra hueso/roja en vez de verde neón */
+.pg-sel .pg-card-energy>i{border:1px solid #6b625a;border-radius:0;background:#1a1716;box-shadow:none}
+.pg-sel .pg-card-energy>i::after{background:linear-gradient(90deg,var(--sangre),var(--sangre-2) 70%,#f08a7a);box-shadow:none}
+.pg-sel .pg-card-energy>small{color:#c9c1b5;text-shadow:none;letter-spacing:.14em}
+.pg-sel .pg-card-energy>small b{color:var(--tiza)}
+.pg-sel .pg-card-warning{box-shadow:0 3px 8px #000b}
+.pg-sel .pg-card-warning.pg-secret{background:repeating-linear-gradient(135deg,var(--sangre-2) 0 6px,#1a0507 6px 12px);text-shadow:0 1px #ffb3b5}
+.pg-sel .pg-card-warning.pg-prov{background:repeating-linear-gradient(135deg,var(--tiza) 0 6px,#1b1917 6px 12px);text-shadow:none}
+.pg-facts dd.pg-prov{color:var(--tiza)} .pg-facts dd.pg-secret{color:var(--sangre-2)}
+.pg-sel .pg-cell.rnd{background:radial-gradient(circle,#3a0a0e,#0a0909 72%);color:var(--sangre-2)}
+.pg-sel .pg-bar{border-top-color:#34302c}
+.pg-sel .pgb{border-color:#4f4842;background:linear-gradient(180deg,#1d1b19,#141211);color:var(--tiza);font-size:12px}
+.pg-sel .pgb:hover:not(:disabled){border-color:var(--sangre-2);box-shadow:none}
+.pg-sel .pgb.prim{background:linear-gradient(180deg,var(--sangre-2),var(--sangre));border-color:#ff6a6e40;color:#fff6ee;box-shadow:0 6px 16px #c3161f40}
+.pg-sel .pgb.prim:hover:not(:disabled){background:linear-gradient(180deg,#f04b50,var(--sangre-2))}
+.pg-sel .pg-seg{background:#121110;border-color:#4f4842}
+.pg-sel .pg-seg>button{color:var(--acero);border-color:#34302c}
+.pg-sel .pg-seg>button.on{background:var(--sangre);color:#fff6ee}
+.pg-sel .pg-bar #s-stage,.pg-sel .pg-bar #t-stage{scrollbar-color:var(--sangre) #151312}
+.pg-sel .pg-key{border-color:#4f4842;background:#151312}
+.pg-sel .pg-hints{color:var(--acero)}
+.pg-tm{border-radius:2px;background-color:#121110}
+.pg-tm.out::after{background:linear-gradient(45deg,transparent 44%,var(--sangre-2) 44%,var(--sangre-2) 56%,transparent 56%)}
+
+/* =============== VS: careo =============== */
+.pg-vs{background:var(--carbon)}
+.pg-vs-half.l{background:linear-gradient(160deg,#3a0a0e 0%,#140b0b 55%,#0a0909 100%)}
+.pg-vs-half.r{background:linear-gradient(200deg,#3a2c0c 0%,#15110a 55%,#0a0909 100%)}
+.pg-vs-half::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  repeating-linear-gradient(0deg,transparent 0 3px,#00000022 3px 4px)}
+.pg-vs-nm{text-transform:uppercase;letter-spacing:.02em;text-shadow:5px 5px 0 #000c;z-index:2}
+.pg-vs-al{text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:800;z-index:2}
+.pg-vs-x{color:var(--tiza);text-shadow:7px 7px 0 var(--sangre),0 0 40px #c3161f80;letter-spacing:-.02em;z-index:3}
+.pg-vs-tag{border-radius:0;background:var(--cinta);color:#111;border:2px solid #111;text-transform:uppercase;letter-spacing:.16em;font-size:12px;box-shadow:0 8px 20px #000a;z-index:3}
+.pg-vs-foot{z-index:3}
+.pg-load{border-radius:0;height:3px;background:#2a2624}
+.pg-load i{background:var(--sangre-2)}
+.pg-vs-msg{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--tiza)}
+.pg-vs-team .pg-tm{z-index:2}
+
+/* =============== PANELES (pausa, resultados, opciones, comandos, torneo) =============== */
+.pg-panel{border-radius:0;border:1px solid #34302c;border-top:3px solid var(--sangre);
+  background:linear-gradient(180deg,#171514f5,#0e0d0cf5);box-shadow:0 22px 50px #000000b0}
+.pg-side{border-left:1px solid #34302c}
+.pg-stat{font-size:13px}
+.pg-stat .h{text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.pg-stat .w{color:var(--sangre-2)}
+.pg-res-hero{border-radius:0;border:1px solid #34302c;
+  background:repeating-linear-gradient(0deg,transparent 0 23px,#ffffff08 23px 24px),linear-gradient(180deg,#1b1917,#0c0b0a)}
+.pg-res-win{text-transform:uppercase;letter-spacing:.02em;text-shadow:5px 5px 0 #000c}
+.pg-res-sub{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--sangre-2)}
+.pg-res-unlock{border-left-color:var(--sodio);background:#2a200acc;color:#f6ead0}
+.pg-cmd-row{border-bottom-color:#34302c99}
+.pg-cmd-row.head{text-transform:uppercase;letter-spacing:.14em;font-size:10px}
+.pg-cmd-row.grp{color:var(--sangre-2);letter-spacing:.2em;text-transform:uppercase}
+.pg-cmd-dm{color:var(--sangre-2)}
+.pg-cmd-tag{border-radius:0;background:#25221f;color:var(--sodio)}
+.pg-cmd-who .pg-mug{border-radius:0;border-color:#4f4842}
+.pg-door{border-radius:0;background:linear-gradient(90deg,#171514,#100f0e);border-color:#34302c}
+.pg-door b{text-transform:uppercase;letter-spacing:.02em}
+.pg-door .st{text-transform:uppercase;letter-spacing:.14em;font-size:10px}
+.pg-door.now{border-color:var(--sangre-2);background:linear-gradient(90deg,#c3161f26,#100f0e)} .pg-door.now .st{color:var(--sangre-2)}
+.pg-door.done .st{color:var(--sodio)}
+.pg-door .pg-mug{border-radius:0}
+
+/* aviso efímero */
+#pg-toast{border-radius:0;background:#141211;border:1px solid var(--sangre-2);border-left-width:4px;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+
+/* barra mínima de combate */
+#topbar button{border-radius:2px;background:#0a0909cc;border-color:#34302c;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+#topbar button:hover{border-color:var(--sangre-2)}
+
+/* controles táctiles */
+.pgtouch .pg-stick-base{background:radial-gradient(circle at 50% 42%,#25221fcc,#0e0d0ccc);border-color:#4f4842}
+.pgtouch .pg-stick-knob{background:radial-gradient(circle at 42% 38%,#f04b50,var(--sangre) 62%,var(--sangre-osc));border-color:#ff9a9c}
+.pgtouch .pg-btn{background:#141211d8;border-color:#4f4842}
+.pgtouch .pg-btn.on{background:var(--sangre-2);color:#fff6ee}
+.pgtouch .b-p{border-color:var(--sangre-2)} .pgtouch .b-k{border-color:var(--sodio)}
+
+/* =============== CINEMÁTICA, CAPÍTULOS DE HISTORIA Y CIERRE =============== */
+.pg-cine-tag{color:var(--sangre-2);letter-spacing:.3em;text-transform:uppercase}
+.pg-cine-tag::before{content:"";display:inline-block;width:26px;height:2px;background:var(--sangre-2);vertical-align:middle;margin-right:10px}
+.pg-cine-title{text-transform:uppercase;letter-spacing:.01em;text-shadow:6px 6px 0 #000c}
+.pg-cine-time{color:var(--sangre-2)}
+.pg-cine-progress i{background:var(--sangre-2);box-shadow:0 0 10px #e33a3f}
+.pg-cine-skip b{border-color:var(--linea-2)}
+.pg-ending-copy{border-left-color:var(--sangre)}
+.pg-ending-copy h2{text-transform:uppercase}
+.pg-ending-quote{color:var(--sodio-2)!important}
+.pg-ending-credit b{color:var(--sodio-2)}
+.pg-credit-list span{color:var(--sangre-2)}
+
+@media (prefers-reduced-motion:reduce){ .pg-menu .pg-mode{transition:none} }
+
+/* ---- ajustes de teléfono ---- */
+/* horizontal bajo: el menú va en dos columnas (game.css) y necesita el panel ancho */
+@media (max-height:400px){ .pg-menu .pg-mpanel{width:min(760px,100%);padding:10px 14px 8px} .pg-menu .pg-mode{min-height:40px} }
+/* vertical / angosto: el sello pisaba la barra de ayudas; los ajustes se apilan para que el valor no se corte */
+@media (max-width:560px){
+  .pg-menu .pg-mpanel::before{display:none}
+  .pg-opt{grid-template-columns:1fr;gap:6px}
+  .pg-range input{width:min(220px,62vw)}
+}

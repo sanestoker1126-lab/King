@@ -4,7 +4,7 @@ const ctx = vm.createContext({ console, Math, JSON, Object, Array }); ctx.window
 for (const f of ['engine/pg_rng.js', 'engine/pg_sim.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
 const Sim = ctx.PGSim, cfg = JSON.parse(fs.readFileSync(path.join(root, 'data/config.json'), 'utf8'));
 const def = id => JSON.parse(fs.readFileSync(path.join(root, 'assets/combat', id, id + '.char.json'), 'utf8'));
-const defs = [def('personaje_complementario'), def('tobi')];
+const defs = [def('brome'), def('tobi')];
 const N = o => Object.assign({ x: 0, down: false, block: false, upPress: false, punchPress: false, kickPress: false, specialPress: false, superPress: false }, o || {});
 const SEQ = { embestida: [N({ down: true }), N({ down: true, x: 1 }), N({ x: 1, punchPress: true })],
   barrida: [N({ down: true }), N({ down: true, x: -1 }), N({ x: -1, kickPress: true })],

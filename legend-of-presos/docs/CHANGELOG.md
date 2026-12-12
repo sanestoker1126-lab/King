@@ -2,6 +2,29 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-12 — Interfaz con tema "crudo" + nombres de personajes
+
+### Nombres (del usuario)
+- **Brome**: el personaje del ZIP `ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO`. Su id pasa de `personaje_complementario` a `brome` (el viejo queda como alias en `data/roster.json`) y ya no es provisional, así que puede salir como rival automático. Lo genera `tools/build_personaje_complementario.py`.
+- **El Chimuelo Mami**: antes "Personaje 08". El id interno sigue siendo `personaje_08`; cambian el nombre del roster y el `displayName`.
+- **El del Metropolitano**: el de uniforme naranja de prisión. Sigue sin integrar porque falta su atlas (ZIP).
+- El usuario no dijo cuál de los dos era cuál ("a uno le pones Brome y al otro Chimuelo"). Se siguió su primer mensaje: "el personaje nuevo se llama Brome y el anterior es El Chimuelo Mami".
+
+### Interfaz: tema "crudo" (pedido: "más profesional y moderna, con la temática de la crudeza del cártel de Jalisco")
+- Hoja nueva `styles/tema_crudo.css`, cargada después de `game.css` en `game.html`. Para volver al tema anterior basta quitar esa línea.
+- Unifica las tres capas que había (azul de base, neón en menú/selección y carrusel "holográfico" con barras verde neón) en una sola paleta: carbón y concreto, hueso, **rojo sangre** para la acción y el foco, **oro** para valores y selección, y cinta amarilla de peligro con moderación.
+- Detalles: títulos en mayúsculas condensadas con marca roja, menú como expediente con sello "CLASIFICADO", cinta "PELIGRO · NO PASAR", careo VS rojo contra oro, paneles de concreto con filo rojo, retícula de foco roja, grano y viñeta en toda la interfaz.
+- **Sin logos, siglas, nombres ni símbolos de organizaciones reales**: la crudeza sale del material (concreto, cinta, sellos), no de insignias.
+- HUD de pelea (`engine/pg_render.js`, solo dibujo): misma paleta (J1 rojo sangre, J2 oro) y nombres en mayúsculas condensadas con contorno. Fondo de PIXI en carbón.
+- Ajustes de teléfono: en horizontal bajo, el menú a dos columnas necesita el panel ancho; en vertical se oculta el sello y los ajustes se apilan.
+- **Verificación:**
+  - Capturas a 1280×720, teléfono horizontal (844×390) y vertical (390×844), y de Comandos, capítulo de historia, Torneo y Equipos (`tools/qa_20261106/ui_capturas.cjs`, `ui_capturas_2.cjs`). Consola limpia.
+  - Evidencia: `qa/entrega_20261106/interfaz_ANTES.jpg`, `interfaz_tema_crudo.jpg`, `interfaz_tema_crudo_telefono.jpg` y `interfaz_tema_crudo_otras.jpg`.
+  - Jugabilidad idéntica cuadro a cuadro (`determinism.cjs`): la simulación no se tocó.
+
+### Aviso, no causado por este cambio
+- `build_sofi_vestia_real.py --check` sale DESACTUALIZADO en este contenedor (Pillow 13.0) ya desde el commit anterior. La página de efectos es idéntica, pero el atlas `sofi_vestia_real.png` difiere en 8999 píxeles de borde al regenerarlo: es la versión de Pillow, no un cambio del arte. **No se regeneró.**
+
 ## 2026-11-15 — Sensación de combate: tiempos coherentes en especiales, multi-golpes, guardia y entrega "frames trabajadas"
 
 Pedido del usuario: pulir combos, cancelaciones y que los cuadros del personaje y de los golpes concuerden, que cada impacto tenga reacción, incluyendo los especiales ocultos. Durante el trabajo llegó además el ZIP `frames_trabajadas_legend_of_presos.zip` (3 partes).

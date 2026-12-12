@@ -15,7 +15,8 @@
     "el_aedillo": "el_aedillo",
     "gordo_tacos": "gordo",
     "el_gordo_tacos": "gordo",
-    "el_gordo": "gordo"
+    "el_gordo": "gordo",
+    "personaje_complementario": "brome"
   },
   "_nombres_notas": {
     "titanazul": "viste rojo/negro, no azul (el nombre engaña)",
@@ -26,11 +27,11 @@
   "characters": [
     {
       "id": "personaje_08",
-      "name": "Personaje 08",
+      "name": "El Chimuelo Mami",
       "dir": "assets/combat/personaje_08/",
       "char": "personaje_08.char.json",
       "status": "playable",
-      "notes": "Base de referencia del motor (24 clips medidos + atlas de especiales).",
+      "notes": "Base de referencia del motor (24 clips medidos + atlas de especiales). Nombre \"El Chimuelo Mami\" dado por el usuario el 2026-12-12 (antes \"Personaje 08\"; el id interno sigue siendo personaje_08).",
       "perfil": {
         "reo": null,
         "celda": null,
@@ -523,19 +524,18 @@
       }
     },
     {
-      "id": "personaje_complementario",
-      "name": "Nuevo (sin nombre)",
-      "dir": "assets/combat/personaje_complementario/",
-      "char": "personaje_complementario.char.json",
+      "id": "brome",
+      "name": "Brome",
+      "dir": "assets/combat/brome/",
+      "char": "brome.char.json",
       "status": "playable",
-      "provisional": true,
       "origen": "ZIP del usuario ATLAS_MAESTRO_PERSONAJE_COMPLEMENTARIO (sources/entregas_2026-11-13/); atlas y char.json de tools/build_personaje_complementario.py",
-      "notes": "Personaje NUEVO (2026-11-13), PROVISIONAL: el usuario confirmó que es nuevo pero falta su NOMBRE, ficha y lugar en la historia (TODO: VERIFICAR). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. GENERADO por tools/build_personaje_complementario.py: no editar a mano.",
+      "notes": "Personaje NUEVO (2026-11-13). Nombre Brome dado por el usuario el 2026-12-12 (antes id personaje_complementario). Falta su ficha y lugar en la historia (TODO: VERIFICAR). Frame-data y daños = DISEÑO. GENERADO por tools/build_personaje_complementario.py: no editar a mano.",
       "perfil": {
         "reo": null,
         "celda": null,
         "alias": null,
-        "src": "sin expediente (personaje nuevo, sin nombre todavía)"
+        "src": "sin expediente (personaje nuevo)"
       }
     }
   ],
