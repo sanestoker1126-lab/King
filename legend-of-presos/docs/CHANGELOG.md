@@ -47,6 +47,7 @@ Id nuevo `peleadora`. Nombre visible **"Peleadora" — PROVISIONAL** (sale del J
 - Animaciones, orden y cuadros de impacto elegidos a ojo.
 - El atuendo cambia entre clips (así lo pidió el usuario).
 - Nombre, ficha e historia PROVISIONALES.
+- Nombres de los golpes PROVISIONALES: la entrega no nombra ninguno (el JSON y el LEEME solo traen coordenadas y grupos). Los normales llevan el nombre que usa el resto del elenco. Los especiales tienen nombres descriptivos puestos aquí, con la misma convención genérica: "Gancho ascendente" ya lo usan otros 19 personajes, "Patada voladora" 17, "Barrida" 3 y "Embestida" 2. Solo "Golpe de palma" y "Puñetazo de carrera" son nuevos. TODO: VERIFICAR con el usuario.
 - Daños, empujes y avances = DISEÑO, no medidos de un juego.
 - Las hojas se reducen con LANCZOS y el resultado depende de la versión de Pillow. Medido: con Pillow 12.0.0, `build_peleadora --check` da DESACTUALIZADO. Los datos de juego del char.json (cajas, pivotes, tiempos) salen idénticos; solo cambian los sha256 de las 4 hojas. Cambia entre 0.4 % y 1.7 % de los píxeles, todos de borde casi transparente (alfa ≤ 25 donde el color cambia mucho), y la diferencia visible máxima es 14/255 en pocos píxeles. `build_personaje_maestro` también da DESACTUALIZADO con Pillow 12 (golpes.png y char.json); ese no se analizó a fondo. Regenerar con Pillow 13.
 
