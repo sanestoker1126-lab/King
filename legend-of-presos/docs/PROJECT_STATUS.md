@@ -8,6 +8,15 @@
 - Wasirris: K.O., mareo y victoria con arte nuevo. Cachorro (antes "Personaje 08"): K.O. y victoria con arte nuevo.
 - Jugabilidad intacta: las peleas CPU contra CPU con semilla fija dan el mismo resultado cuadro a cuadro que antes de esta entrega (`tools/qa_20261106/determinism.cjs`).
 
+## Al 2026-12-12 (tercera entrega: Marta Tere, Chimuelo y El Dengue)
+- **Tres personajes nuevos, PROVISIONALES**, con los nombres del usuario: `marta_tere` "Marta Tere" (mismo diseño que La Tapia, pero personaje aparte; La Tapia no cambia), `chimuelo` "Chimuelo" (gi naranja, fuego) y `el_dengue` "El Dengue" (conserje con trapeador, agua). Script: `tools/build_trio_20261212.py`.
+- Juegan con los 10 golpes de la lámina (los mismos de El Aedillo, Gasu y Omar). **La entrega no trae caminar, recibir golpe, caída/K.O., victoria, mareo ni agarre**: el motor muestra la guardia (un cuadro) en su lugar.
+- Equilibrio 0.68 / 1.23 / 0.74 → 50 % cada uno.
+- Comprobado: navegador (los 33 golpes con su comando real y daño, caminar, recibir y ganar; consola limpia), determinismo, combos 700/709, menús, selector, `--check` (ver CHANGELOG).
+- Omar Harfuch se queda igual. El juego **no tiene frases de personajes**; pendiente que el usuario diga dónde vio "las frases invertidas".
+- Prisionero y prefecto: archivados en `sources/entregas_2026-12-12c/`, no entran ("Todavía no").
+- El roster tiene 41 entradas: 39 jugables (11 con sello PROVISIONAL: los 8 de antes + los 3 nuevos), `mateo_alcaide` sin atlas y `nina_kof` sin datos.
+
 ## Al 2026-12-12 (segunda entrega: Aabbc.zip)
 - **El Aedillo, Gasu Harlequin y Omar Harfuch**: sus golpes pasan al arte nuevo y los tres juegan igual (10 golpes del JSON de la entrega: 3 especiales y súper "Impacto Final"). Sus especiales de antes se quitaron; quedan en `_antes_2026_12_12` para volver. Caminar, recibir golpe, K.O., victoria y agarre siguen con el arte viejo. Equilibrio recalibrado: 1.13 / 1.22 / 0.83 → 50 %. Script: `tools/integrar_aabbc_20261212.py`.
 - **La Tapia**: 8 golpes con dibujo nuevo, en alta resolución. La simulación no cambia (comprobado cuadro a cuadro). Se quitó el fondo blanco que la hoja traía sin recortar, y Panteón Final ya no flota. Script: `tools/integrar_tapia_20261212.py`.

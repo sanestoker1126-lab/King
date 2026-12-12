@@ -589,6 +589,54 @@
         "alias": null,
         "src": "sin expediente (personaje nuevo)"
       }
+    },
+    {
+      "id": "marta_tere",
+      "name": "Marta Tere",
+      "dir": "assets/combat/marta_tere/",
+      "char": "marta_tere.char.json",
+      "status": "playable",
+      "provisional": true,
+      "origen": "entrega del usuario 2026-12-12c (sources/entregas_2026-12-12c/): luchadora de cara de calavera, chamarra roja; energía roja y morada (mismo diseño que La Tapia); hojas y char.json de tools/build_trio_20261212.py",
+      "notes": "Personaje NUEVO (2026-12-12). Nombre del usuario: \"Marta Tere\". PROVISIONAL: la entrega no trae caminar, recibir golpe, caída, K.O., victoria ni agarre (se ve la guardia). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. Falta ficha e historia (TODO: VERIFICAR con el usuario). GENERADO por tools/build_trio_20261212.py: no editar a mano.",
+      "perfil": {
+        "reo": null,
+        "celda": null,
+        "alias": null,
+        "src": "sin expediente (personaje nuevo)"
+      }
+    },
+    {
+      "id": "chimuelo",
+      "name": "Chimuelo",
+      "dir": "assets/combat/chimuelo/",
+      "char": "chimuelo.char.json",
+      "status": "playable",
+      "provisional": true,
+      "origen": "entrega del usuario 2026-12-12c (sources/entregas_2026-12-12c/): gi naranja luminiscente, descalzo; fuego; hojas y char.json de tools/build_trio_20261212.py",
+      "notes": "Personaje NUEVO (2026-12-12). Nombre del usuario: \"Chimuelo\". PROVISIONAL: la entrega no trae caminar, recibir golpe, caída, K.O., victoria ni agarre (se ve la guardia). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. Falta ficha e historia (TODO: VERIFICAR con el usuario). GENERADO por tools/build_trio_20261212.py: no editar a mano.",
+      "perfil": {
+        "reo": null,
+        "celda": null,
+        "alias": null,
+        "src": "sin expediente (personaje nuevo)"
+      }
+    },
+    {
+      "id": "el_dengue",
+      "name": "El Dengue",
+      "dir": "assets/combat/el_dengue/",
+      "char": "el_dengue.char.json",
+      "status": "playable",
+      "provisional": true,
+      "origen": "entrega del usuario 2026-12-12c (sources/entregas_2026-12-12c/): conserje de overol azul y gorra, pelea con el trapeador; agua; hojas y char.json de tools/build_trio_20261212.py",
+      "notes": "Personaje NUEVO (2026-12-12). Nombre del usuario: \"El Dengue\". PROVISIONAL: la entrega no trae caminar, recibir golpe, caída, K.O., victoria ni agarre (se ve la guardia). Se puede elegir; no sale como rival automático. Frame-data y daños = DISEÑO. Falta ficha e historia (TODO: VERIFICAR con el usuario). GENERADO por tools/build_trio_20261212.py: no editar a mano.",
+      "perfil": {
+        "reo": null,
+        "celda": null,
+        "alias": null,
+        "src": "sin expediente (personaje nuevo)"
+      }
     }
   ],
   "_resueltos": {

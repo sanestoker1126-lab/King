@@ -1,0 +1,41 @@
+# Entrega del usuario 2026-12-12 (tercera del día): 7 ZIP. Texto del usuario:
+#   "Revisa i agregas a la mujer como Marta Tere i al conserge lo agregas como el dengue i al otro de naranja como
+#    chimuelo i al de El cabello medio rubio como momar harfuch"
+# Respuestas del usuario a las preguntas del asistente (2026-12-12):
+#   - La mujer de cara de calavera es el mismo dibujo que La Tapia (`calavera`): "Personaje nuevo aparte". La Tapia NO cambia.
+#   - "momar harfuch" = Omar Harfuch (`luchador_v2`, ya en el juego con la hoja peleador_chaqueta): se queda igual.
+#   - El prisionero y el prefecto (sin nombre): "Todavía no". Solo se archivan.
+#   - Mensaje siguiente: "Marta Tere agregala i a Omar déjalo como Omar harfuch pero solo remplasas las frases que estén
+#     mucho mejor echas ya que las que tiene en el juego están invertidas". En este repo no hay frases de personajes
+#     (texto ni audio); se le preguntó dónde las vio. Pendiente.
+#
+# SHA-256 de cada archivo tal como llegó (el prefijo del nombre lo pone la carga de archivos y se quitó al archivar):
+6bcf773ac6663a182b023a84062156d53582970b9a41876e450b8f1930fa9a49  Paquete_6_personajes_normalizado.zip   (archivado)
+a2fb957ddce1981774bca4ad046b1d538b7ad598e99eb59f490d724bd49bc9e2  Frames_Conserje.zip                    (archivado)
+7697e08dc8d154019611e5aafd38b3960f342e23a301707dccef2b3282be6143  Frames_Prefecto.zip                    (archivado)
+4ace0e9a13cc64cdac357be6b4a9cd7166efa6411acf02a76af7325265090de3  Frames_naranja.zip                     (archivado)
+1390dbf991ed16be50380c4fdd9bcda841d4a9461c8ece9c164e50c2491374db  Frames_prisionero.zip                  (archivado)
+fd06573047aca5bdee9fcdb1df153097748eb68efa343022576da212841001ff  Frames_chaqueta.zip                    (archivado)
+4b18bffca61a7c33813487b50c3a36c7fc2e59fa57fafffb3545650145624fa6  Spritesheets_4_personajes.zip          (NO completo, ver abajo)
+#
+# Qué trae cada uno (verificado aquí):
+#   Paquete_6_personajes_normalizado.zip: 6 hojas 2016x5100 (celdas 336x300, pies en y=285) con su JSON de 17 animaciones
+#     (mismos 34 cuadros: 13, 16, 18, 20-31, 40-42, 44-47, 56-67), frases_personajes_6.json (texto de voz, "nombres
+#     sugeridos, no confirmados") y LEEME_normalizado.txt.
+#       luchadora_calavera  -> Marta Tere (`marta_tere`, NUEVA). Es el mismo diseño que La Tapia, pero esta hoja es distinta
+#                              de la de Aabbc.zip (aquella traía 40 cuadros en 3 filas).
+#       peleador_naranja    -> Chimuelo (`chimuelo`, NUEVO). Gi naranja luminiscente, fuego en 56-67.
+#       peleador_vendas / peleador_verde / peleador_chaqueta: hojas IDÉNTICAS byte a byte a las de Aabbc.zip
+#                              (El Aedillo, Gasu Harlequin, Omar Harfuch). Sus JSON solo cambian nombres de código y
+#                              acortan 4 nombres; los cuadros y los impactos son los mismos. No se tocan.
+#       peleador_prisionero -> sin nombre; NO entra (decisión del usuario).
+#     Las tablas de cuadros (código, cuadros, impacto, x, y) de luchadora_calavera y peleador_naranja son idénticas.
+#   Frames_Conserje.zip: 34 PNG sueltos 336x300 (frame_13 ... frame_67), pies en y=284, SIN hoja ni JSON
+#     -> El Dengue (`el_dengue`, NUEVO). Se arma con la tabla de cuadros de peleador_naranja (mismos números de cuadro).
+#   Frames_Prefecto.zip: 34 PNG sueltos, policía calvo de lentes; sin nombre; NO entra (decisión del usuario).
+#   Frames_naranja / Frames_prisionero / Frames_chaqueta.zip: el MISMO dibujo que las celdas de su hoja (comparado
+#     cuadro por cuadro: el alfa difiere hasta 64/255 solo en la orilla y el color hasta 25 en píxeles opacos); no se usan.
+#   Spritesheets_4_personajes.zip: sus 4 hojas son idénticas byte a byte a otras ya archivadas (3 a las de Aabbc.zip y
+#     la de luchadora_calavera a la del Paquete_6) y 3 de sus JSON son idénticos a los de Aabbc.zip. Solo se archiva su
+#     JSON distinto:
+3a86889951ea8490bf31c6a87ca84ba29fddad930dbaf7944eb52d2df9be8e72  Spritesheets_4_personajes__luchadora_calavera_atlas_animaciones.json

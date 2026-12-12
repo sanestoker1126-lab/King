@@ -1,0 +1,854 @@
+{
+  "personaje": "luchadora_calavera",
+  "spritesheet": "luchadora_calavera_spritesheet_animaciones.png",
+  "celda": {
+    "ancho": 336,
+    "alto": 300,
+    "pies_y": 285
+  },
+  "hoja": {
+    "ancho": 2016,
+    "alto": 5100,
+    "columnas": 6,
+    "filas": 17
+  },
+  "efectos": "energia roja y morada solo en 56-67",
+  "animaciones": [
+    {
+      "codigo": "idle",
+      "nombre": "Guardia",
+      "fila": 0,
+      "y": 0,
+      "loop": true,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 0,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "agachado",
+      "nombre": "Guardia agachada",
+      "fila": 1,
+      "y": 300,
+      "loop": true,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 16,
+          "col": 0,
+          "x": 0,
+          "y": 300,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "salto",
+      "nombre": "Salto",
+      "fila": 2,
+      "y": 600,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 13,
+          "col": 0,
+          "x": 0,
+          "y": 600,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "A",
+      "nombre": "Puño ligero",
+      "fila": 3,
+      "y": 900,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 21,
+          "col": 1,
+          "x": 336,
+          "y": 900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 22,
+          "col": 2,
+          "x": 672,
+          "y": 900,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 23,
+          "col": 3,
+          "x": 1008,
+          "y": 900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 18,
+          "col": 4,
+          "x": 1344,
+          "y": 900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "B",
+      "nombre": "Patada ligera",
+      "fila": 4,
+      "y": 1200,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 1200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 24,
+          "col": 1,
+          "x": 336,
+          "y": 1200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 25,
+          "col": 2,
+          "x": 672,
+          "y": 1200,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 31,
+          "col": 3,
+          "x": 1008,
+          "y": 1200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 18,
+          "col": 4,
+          "x": 1344,
+          "y": 1200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "C",
+      "nombre": "Puño fuerte",
+      "fila": 5,
+      "y": 1500,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 1500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 42,
+          "col": 1,
+          "x": 336,
+          "y": 1500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 46,
+          "col": 2,
+          "x": 672,
+          "y": 1500,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 47,
+          "col": 3,
+          "x": 1008,
+          "y": 1500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 18,
+          "col": 4,
+          "x": 1344,
+          "y": 1500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "D",
+      "nombre": "Patada fuerte",
+      "fila": 6,
+      "y": 1800,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 1800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 28,
+          "col": 1,
+          "x": 336,
+          "y": 1800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 29,
+          "col": 2,
+          "x": 672,
+          "y": 1800,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 30,
+          "col": 3,
+          "x": 1008,
+          "y": 1800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 31,
+          "col": 4,
+          "x": 1344,
+          "y": 1800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 18,
+          "col": 5,
+          "x": 1680,
+          "y": 1800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "C_cerca",
+      "nombre": "Gancho",
+      "fila": 7,
+      "y": 2100,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 2100,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 42,
+          "col": 1,
+          "x": 336,
+          "y": 2100,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 44,
+          "col": 2,
+          "x": 672,
+          "y": 2100,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 45,
+          "col": 3,
+          "x": 1008,
+          "y": 2100,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 47,
+          "col": 4,
+          "x": 1344,
+          "y": 2100,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 18,
+          "col": 5,
+          "x": 1680,
+          "y": 2100,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "2A",
+      "nombre": "Puño agachado",
+      "fila": 8,
+      "y": 2400,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 16,
+          "col": 0,
+          "x": 0,
+          "y": 2400,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 40,
+          "col": 1,
+          "x": 336,
+          "y": 2400,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 41,
+          "col": 2,
+          "x": 672,
+          "y": 2400,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 40,
+          "col": 3,
+          "x": 1008,
+          "y": 2400,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 16,
+          "col": 4,
+          "x": 1344,
+          "y": 2400,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "2B",
+      "nombre": "Patada baja",
+      "fila": 9,
+      "y": 2700,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 16,
+          "col": 0,
+          "x": 0,
+          "y": 2700,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 24,
+          "col": 1,
+          "x": 336,
+          "y": 2700,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 27,
+          "col": 2,
+          "x": 672,
+          "y": 2700,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 24,
+          "col": 3,
+          "x": 1008,
+          "y": 2700,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 16,
+          "col": 4,
+          "x": 1344,
+          "y": 2700,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "2D",
+      "nombre": "Barrida",
+      "fila": 10,
+      "y": 3000,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 16,
+          "col": 0,
+          "x": 0,
+          "y": 3000,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 24,
+          "col": 1,
+          "x": 336,
+          "y": 3000,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 26,
+          "col": 2,
+          "x": 672,
+          "y": 3000,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 30,
+          "col": 3,
+          "x": 1008,
+          "y": 3000,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 31,
+          "col": 4,
+          "x": 1344,
+          "y": 3000,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 16,
+          "col": 5,
+          "x": 1680,
+          "y": 3000,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "Aire_B",
+      "nombre": "Rodilla",
+      "fila": 11,
+      "y": 3300,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 13,
+          "col": 0,
+          "x": 0,
+          "y": 3300,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 20,
+          "col": 1,
+          "x": 336,
+          "y": 3300,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 13,
+          "col": 2,
+          "x": 672,
+          "y": 3300,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "Aire_D",
+      "nombre": "Patada fuerte",
+      "fila": 12,
+      "y": 3600,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 13,
+          "col": 0,
+          "x": 0,
+          "y": 3600,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 28,
+          "col": 1,
+          "x": 336,
+          "y": 3600,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 29,
+          "col": 2,
+          "x": 672,
+          "y": 3600,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 28,
+          "col": 3,
+          "x": 1008,
+          "y": 3600,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 13,
+          "col": 4,
+          "x": 1344,
+          "y": 3600,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "CD",
+      "nombre": "Derribo",
+      "fila": 13,
+      "y": 3900,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 18,
+          "col": 0,
+          "x": 0,
+          "y": 3900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 28,
+          "col": 1,
+          "x": 336,
+          "y": 3900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 29,
+          "col": 2,
+          "x": 672,
+          "y": 3900,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 30,
+          "col": 3,
+          "x": 1008,
+          "y": 3900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 31,
+          "col": 4,
+          "x": 1344,
+          "y": 3900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 18,
+          "col": 5,
+          "x": 1680,
+          "y": 3900,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "Especial_1",
+      "nombre": "Proyectil",
+      "fila": 14,
+      "y": 4200,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 64,
+          "col": 0,
+          "x": 0,
+          "y": 4200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 65,
+          "col": 1,
+          "x": 336,
+          "y": 4200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 66,
+          "col": 2,
+          "x": 672,
+          "y": 4200,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 67,
+          "col": 3,
+          "x": 1008,
+          "y": 4200,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "Especial_2",
+      "nombre": "Ascendente",
+      "fila": 15,
+      "y": 4500,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 60,
+          "col": 0,
+          "x": 0,
+          "y": 4500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 61,
+          "col": 1,
+          "x": 336,
+          "y": 4500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 62,
+          "col": 2,
+          "x": 672,
+          "y": 4500,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 63,
+          "col": 3,
+          "x": 1008,
+          "y": 4500,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    },
+    {
+      "codigo": "DM",
+      "nombre": "Impacto Final",
+      "fila": 16,
+      "y": 4800,
+      "loop": false,
+      "fps_sugerido": 12,
+      "duracion_frame_ms": 80,
+      "frames": [
+        {
+          "frame": 56,
+          "col": 0,
+          "x": 0,
+          "y": 4800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 57,
+          "col": 1,
+          "x": 336,
+          "y": 4800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        },
+        {
+          "frame": 58,
+          "col": 2,
+          "x": 672,
+          "y": 4800,
+          "w": 336,
+          "h": 300,
+          "impacto": true
+        },
+        {
+          "frame": 59,
+          "col": 3,
+          "x": 1008,
+          "y": 4800,
+          "w": 336,
+          "h": 300,
+          "impacto": false
+        }
+      ]
+    }
+  ],
+  "observaciones": "27 pierna a media altura; 16 rodilla en el suelo; 28 cara oscura sin calavera visible; 57 cara cubierta por pelo; 26, 57, 58 mas chicos por ancho."
+}

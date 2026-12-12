@@ -4,7 +4,7 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
 
 ## Dónde está
 - Repo `sanestoker1126-lab/King`, carpeta `legend-of-presos/`.
-- Ramas: `claude/legend-presos-characters-backgrounds-p7c99g` (PR #1 y #2 ya fusionados a `main`; sus 3 últimos commits, del 13 y 14-11, todavía no). Lo del 2026-11-15 está en `ccr-f312e5dd-m4ve03`, que parte de esa rama.
+- Ramas: `claude/legend-presos-characters-backgrounds-p7c99g` (PR #1 y #2 ya fusionados a `main`; sus 3 últimos commits, del 13 y 14-11, todavía no). Lo del 2026-11-15 en adelante está en `ccr-f312e5dd-m4ve03`, que parte de esa rama. OJO: la rama `claude/legend-presos-characters-backgrounds-p7c99g` (la principal del repo) tiene un commit del 2026-12-12 (4f8d2c6, tema "crudo", Brome, "El Chimuelo Mami" = personaje_08) que NO está en esta rama; aquí personaje_08 sigue siendo "Cachorro" y el Chimuelo es el personaje nuevo del gi naranja. Hay que decidir cómo juntarlas.
 - Entrada real del juego: `game.html`. Necesita servidor http; en PC están `JUGAR_Windows.bat`, `JUGAR_Mac.command` y `jugar_Linux.sh`.
 - Manifiesto: `MANIFEST_SHA256.txt`. Para verificarlo: `sha256sum -c --quiet MANIFEST_SHA256.txt`. Para regenerarlo (después de `git add`): `python3 -I tools/manifiesto_sha256.py` (`--check`).
 - ZIP para jugar en PC: `python3 -I tools/empaquetar_pc.py <salida.zip>`. Lleva su propio manifiesto (solo lo que va dentro) y lo comprueba extrayéndolo en limpio. No usar el manifiesto del repo dentro del ZIP.
@@ -73,6 +73,16 @@ Léelo primero en un chat nuevo. Detalle completo en `docs/CHANGELOG.md` y `docs
    - Pendiente del usuario: los comandos de los 3 (la entrega no los trae; se usaron los que ya tenían esas ranuras), el cuadro 21 de Omar (otro atuendo, quitado) y el arte del personaje de uniforme naranja.
    - Si después se recalibra el equilibrio de todos: Cadena gana 4 % en el torneo (ya pasaba antes de esta entrega).
 
+21. **Marta Tere, Chimuelo y El Dengue (2026-12-12, tercera entrega, PROVISIONALES).** Ids `marta_tere`, `chimuelo`, `el_dengue`; nombres del usuario. Entrega archivada en `sources/entregas_2026-12-12c/` (ver su `ORIGEN_SHA256.txt`). Todo lo genera `python3 -I tools/build_trio_20261212.py` (`--check`, `--preview DIR`). **No editar a mano** lo generado en sus carpetas.
+   - Marta Tere = mismo diseño que La Tapia, pero personaje aparte (decisión del usuario); La Tapia no cambia.
+   - Los tres juegan con los 10 golpes de la lámina (los de El Aedillo/Gasu/Omar). **Sin caminar, recibir golpe, caída/K.O., victoria, mareo ni agarre** (la entrega no los trae; se ve la guardia).
+   - Cajas de El Dengue medidas desde el frente del cuerpo (`"arma"` en el script): con la regla normal su jab no pegaba de cerca.
+   - Equilibrio 0.68 / 1.23 / 0.74 (`config.json › balance._docTrio2026_12_12`). Después de correr el script: `python3 -I tools/build_fichas.py`.
+   - Omar Harfuch se queda igual. El usuario pidió reemplazar "las frases" de Omar porque "están invertidas", pero **el juego no tiene frases** de personajes: se le preguntó dónde las vio (pendiente). `frases_personajes_6.json` está archivado, sin usar.
+   - Prisionero y prefecto: archivados, no entran ("Todavía no"); faltan sus nombres.
+   - Pendiente del usuario: los cuadros que faltan, los comandos, ficha/historia y si entran a la campaña.
+   - Ya fallaba antes (comprobado sobre 4b7450a): `--check` da DESACTUALIZADO en build_sofi_vestia_real, integrar_entregas_20261106, build_frame_data, integrar_frames_20261115, limpiar_atlas_cachorro y limpiar_lineas_atlas (probablemente Pillow 13 / numpy de este entorno).
+
 ## Cómo probar (herramientas de este repo)
 ```bash
 cd legend-of-presos
@@ -83,7 +93,7 @@ node tools/qa_20261106/arcade_bosses.cjs .             # campaña: jefe/sub-jefa
 python3 -I tools/build_frame_data.py --check           # tiempos de especiales al día
 python3 -I tools/integrar_frames_20261115.py --check   # entrega 2026-11-15 al día
 node tools/qa_20261106/feel_audit.cjs . all            # ventaja, multi-golpes, cadenas en MAX
-node tools/qa_20261106/combo_audit.cjs . all           # cadenas cancelInto (634/643 el 2026-12-12, segunda entrega)
+node tools/qa_20261106/combo_audit.cjs . all           # cadenas cancelInto (700/709 el 2026-12-12, tercera entrega)
 node tools/qa_20261106/frames1115_browser.cjs http://127.0.0.1:8000 <prefijo_capturas>
 node tools/qa_20261106/touch_browser.cjs http://127.0.0.1:8000 <prefijo>       # controles táctiles con toques reales
 node tools/qa_20261106/menu_flow_browser.cjs http://127.0.0.1:8000 <prefijo>   # menú -> pelea en teléfono y PC
@@ -109,6 +119,8 @@ python3 -I tools/integrar_aabbc_20261212.py --check     # El Aedillo, Gasu y Oma
 python3 -I tools/integrar_tapia_20261212.py --check     # La Tapia (Aabbc.zip) al día
 node tools/qa_20261106/aabbc_browser.cjs http://127.0.0.1:8000 <prefijo>    # golpes nuevos de los 3
 node tools/qa_20261106/tapia_browser.cjs http://127.0.0.1:8000 <prefijo>    # los 8 golpes redibujados de La Tapia
+python3 -I tools/build_trio_20261212.py --check          # Marta Tere, Chimuelo y El Dengue al día
+node tools/qa_20261106/trio_browser.cjs http://127.0.0.1:8000 <prefijo>     # golpes, caminar, recibir y ganar de los 3 nuevos
 node tools/qa_20261106/selector_perf.cjs http://127.0.0.1:8000   # MB al abrir la selección y fluidez del carrusel
 node tools/qa_20261106/ai_stats.cjs . 3 24                                     # qué hace la CPU (especiales, combos, súpers)
 node tools/qa_20261106/bosses_check.cjs <copia_anterior> .   # determinismo + mods por integrante

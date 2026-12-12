@@ -2,6 +2,74 @@
 
 > Los ZIP recibidos el 2026-11-06 no traían `docs/`, así que **el historial anterior no está aquí**. Si tienes el `docs/CHANGELOG.md` completo, pega esta entrada al principio del tuyo.
 
+## 2026-12-12 (tercera entrega) — Personajes nuevos: Marta Tere, Chimuelo y El Dengue
+
+Entrega del usuario: 7 ZIP. Pidió: "agregas a la mujer como Marta Tere i al conserge lo agregas como el dengue i al otro de naranja como chimuelo i al de El cabello medio rubio como momar harfuch". Archivado con SHA-256 en `sources/entregas_2026-12-12c/` (detalle en su `ORIGEN_SHA256.txt`).
+
+**Revisión de la entrega:**
+- 3 de las 6 hojas del paquete (vendas, verde y chaqueta) son idénticas byte a byte a las de `Aabbc.zip`: El Aedillo, Gasu y Omar ya las tienen. `Spritesheets_4_personajes.zip` no trae nada nuevo, salvo un JSON.
+- Los cuadros sueltos de naranja, prisionero y chaqueta son el mismo dibujo que sus hojas: solo cambia el suavizado de la orilla.
+
+**Respuestas del usuario:**
+- La mujer de cara de calavera es el mismo diseño que La Tapia: **"Personaje nuevo aparte"**. La Tapia no cambia.
+- "momar harfuch" = **Omar Harfuch** (`luchador_v2`, ya en el juego con esa hoja): se queda igual.
+- El prisionero y el prefecto (sin nombre): **"Todavía no"**. Solo se archivan.
+- Después: "a Omar déjalo como Omar harfuch pero solo remplasas las frases que estén mucho mejor echas ya que las que tiene en el juego están invertidas". **En este repo no hay frases de personajes** (ni texto ni audio). Se revisó si lo "invertido" eran sus golpes: la tabla de Omar en `Aabbc.zip` y en el paquete nuevo es idéntica cuadro por cuadro (solo se acortaron 4 nombres). No se cambió nada; se le preguntó dónde las vio.
+
+### Los tres personajes
+Todo lo genera `python3 -I tools/build_trio_20261212.py` (`--check`, `--preview DIR`): hojas, char.json, entradas del roster y lista offline. **No editar a mano** lo generado en `assets/combat/{marta_tere,chimuelo,el_dengue}/`.
+
+| id | Nombre (del usuario) | Fuente | Efecto |
+|---|---|---|---|
+| `marta_tere` | Marta Tere | hoja `luchadora_calavera` + JSON | energía roja y morada |
+| `chimuelo` | Chimuelo | hoja `peleador_naranja` + JSON (gi naranja) | fuego |
+| `el_dengue` | El Dengue | 34 cuadros sueltos de `Frames_Conserje.zip`, sin JSON: se usa la tabla de `peleador_naranja` (mismos números de cuadro) | agua; pelea con trapeador |
+
+- **Golpes:** los mismos 10 de El Aedillo, Gasu y Omar (misma lámina de 34 cuadros), con los nombres del JSON:
+  - P = Puño ligero · K = Patada ligera · →+P = Puño fuerte · →+K = Patada fuerte · aire P = Rodilla · aire K = Patada fuerte.
+  - ↓↘→+P = Proyectil · →↓↘+P = Ascendente (lanza, invencible al salir) · ↓↙←+K = Barrida · ↓↘→↓↘→+P = Impacto Final (súper).
+  - Comandos: la entrega no trae; son los de esas ranuras en El Aedillo/Gasu/Omar (TODO: VERIFICAR con el usuario). El proyectil no viaja (no viene sprite de bola).
+- **LO QUE NO TRAE LA ENTREGA** (no se inventó): caminar, correr, recibir golpe, caída, tendido, K.O., levantarse, victoria, mareo y agarre.
+  - El motor dibuja la guardia en su lugar. Es un solo cuadro: **se ven quietos al caminar, al recibir golpe, al caer y al ganar**.
+  - No tienen agarre (Guardia+P no hace nada, como El Aedillo).
+  - Por eso entran como **PROVISIONALES**: se pueden elegir, pero no salen solos como rivales.
+- **Arreglos a la fuente (medidos):**
+  - **Tamaño por cuadro.** Algunos cuadros vienen más grandes o más chicos: arranque y ascendente (60–63), patadas 26–27 y el agachado del Dengue (16).
+    - Se midió la cabeza del cuadro 18 en cada cuadro, a varias escalas y giros.
+    - Solo se corrige donde la medida es confiable o el cambio se ve; 13 valores se pusieron a ojo comparando tiras (marca "o"/"v" en `ESCALA`).
+    - En Marta Tere (pixel art, coleta larga) la medida es poco confiable: la mitad de sus correcciones son a ojo.
+  - **Pivote por cuadro** (pie de atrás, cabeza o aire), como Aabbc. El piso se mide sin el efecto (fuego, agua, energía), para que las llamas o el chapoteo no cuenten como pie.
+    - En Marta Tere la cabeza casi no se encuentra (correlación 0.3–0.5). Sus patadas usan el pie de atrás (aviso al correr el script).
+  - **Cajas de El Dengue.** En su guardia el trapeador ya sale 67 px por delante. Con la regla del elenco (la caja empieza donde termina la guardia), su jab no pegaba a un rival pegado: en el navegador, a 50 px no conectaba y la prueba de victoria falló.
+    - Para él, el frente es el del cuerpo: columnas de al menos 25 % del alto. Medido: cuerpo ≥ 58 px, palo 13–17, cabeza del trapeador 27–40, de 200.
+    - La caja cubre todo lo dibujado de ahí hacia adelante, palo incluido. Su jab mide 100 px de ancho (el de El Aedillo, 54).
+- **Hojas** (`<id>_{base,golpes,especiales}.png`): guardia de 200 px, `renderScale` 0.75 (Marta 0.7538) → 150 px lógicos, como el elenco.
+- **Equilibrio** (`config.json › balance._docTrio2026_12_12`):
+  - Con los mismos golpes, sin ajuste ganaban 88.6 % / 21.9 % / 77.6 %. La causa (tamaño de las cajas medidas) no está medida a fondo.
+  - Valores: Marta Tere 0.68, Chimuelo 1.23, El Dengue 0.74 → 50.0 / 50.0 / 49.6 % (228 peleas de cada uno; ruido ±3.3 puntos).
+  - Torneo completo (`balance_roster . 3 3`, 4446 peleas): los tres en 50 %; la dispersión baja de 11.7 a 11.1, sobre todo porque se suman tres personajes en 50 % (no mejora a los demás). No se recalibró a nadie más. Cadena sigue en 7 % (ya pasaba).
+- **Fichas del selector:** `python3 -I tools/build_fichas.py` → 39 fichas.
+
+### Comprobado (salida real)
+- `node tools/qa_20261106/trio_browser.cjs http://127.0.0.1:8000 <prefijo>` (nuevo), en Chromium con `game.html`:
+  - En los tres, los 11 golpes salen con su comando real y hacen daño.
+  - Camina (sin clip propio), recibe golpe y gana.
+  - Consola limpia (solo 2 avisos `[info]` de memoria).
+- `determinism.cjs` (sofi vs tobi, 9000): jugabilidad idéntica cuadro a cuadro a la del commit 4b7450a. `bosses_check` y `arcade_bosses`: TODO OK.
+- `combo_audit . all`: 700/709 (antes 634/643: las 66 cadenas nuevas completan todas; los 9 fallos son los de antes). 0 referencias rotas.
+- `menu_flow_browser` (teléfono y PC): OK. `selector_perf`: selección 2.1 MB, 58 fps al deslizar.
+- `--check` al día: build_trio, build_fichas, build_peleadora, build_personaje_maestro, build_joven_kof, integrar_aabbc, integrar_tapia, build_garravas_final, build_personaje_complementario, integrar_semillas y sofi_vestia_carga.
+- **Ya fallaba antes de esta entrega** (comprobado sobre una copia limpia de 4b7450a, misma salida): `--check` da DESACTUALIZADO en build_sofi_vestia_real, integrar_entregas_20261106, build_frame_data (calavera, bigotes), integrar_frames_20261115, limpiar_atlas_cachorro y limpiar_lineas_atlas. Probablemente es la versión de Pillow o numpy de este entorno (Pillow 13.0.0); no se investigó más.
+- No se corrieron (no están en este repo): `tools/test_sim.js`, `tools/validate_data.py`, `tools/run_regression.sh`. No se probó en Android.
+
+### Pendiente del usuario
+- Los cuadros que faltan de los tres: caminar, recibir golpe, caída/K.O., victoria (y si se puede, agarre y mareo).
+- Confirmar los comandos.
+- Ficha e historia de cada uno, y si entran a la campaña.
+- Las frases de Omar: dónde las vio.
+- Nombres del prisionero y del prefecto, si van a entrar (su arte ya está archivado).
+- `frases_personajes_6.json` (texto de voz de 6 personajes; los nombres que sugiere no son los del juego) está archivado y **no se usa**: el juego no tiene dónde mostrar frases.
+
 ## 2026-12-12 (segunda entrega) — Golpes nuevos de El Aedillo, Gasu Harlequin, Omar Harfuch y La Tapia
 
 Entrega del usuario, sin texto: `Aabbc.zip`, `joven_kof_atlas_3.zip` y la imagen `49853.jpg`. Archivado con SHA-256 en `sources/entregas_2026-12-12b/` (detalle en su `ORIGEN_SHA256.txt`). Respuestas del usuario:

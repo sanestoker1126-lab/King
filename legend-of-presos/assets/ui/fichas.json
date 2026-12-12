@@ -7,8 +7,8 @@
  ],
  "cols": 8,
  "rows": 5,
- "sha256": "e7872843d9ecfa58546e1d5da9eebc4f15c8921b2b74e0367ebe228bb8339768",
- "srcSha256": "9fffa295113b28c5bfe218d64b65f9d9627c09129bff1259936649e3dcb199b2",
+ "sha256": "990c32024cb5ca91059b993cb789856a0d7402db315e811bd8e013676e1b72b9",
+ "srcSha256": "c7574d5b4137edfb967e4201f883308c16948f7e3bda0da8bf5d48653cb6ee1a",
  "index": {
   "personaje_08": 0,
   "wasirris": 1,
@@ -45,7 +45,10 @@
   "personaje_complementario": 32,
   "joven_kof": 33,
   "personaje_maestro": 34,
-  "peleadora": 35
+  "peleadora": 35,
+  "marta_tere": 36,
+  "chimuelo": 37,
+  "el_dengue": 38
  },
  "bg": {
   "file": "assets/ui/selector_fondo.webp",
